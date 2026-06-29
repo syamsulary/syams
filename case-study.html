@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;}
+  body{margin:0;background:#09090A;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:#EAEAEA;color:#09090A;}
+  image-slot{display:block !important; width:100% !important; height:100% !important;}
+  .sc-host-x{width:100% !important; height:100% !important; display:block !important;}
+  [data-sticky]{touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none;}
+  [data-sticky]:active{cursor:grabbing;}
+  [data-btn]{transition:transform .28s cubic-bezier(.22,.68,.24,1), opacity .25s ease, border-color .25s ease, background .25s ease !important;}
+  [data-btn] svg{transition:transform .28s cubic-bezier(.22,.68,.24,1);}
+  [data-btn]:hover{transform:translateY(-2px);}
+  [data-btn]:hover svg{transform:translateX(3px);}
+  @media (max-width:980px){
+    [data-board]{min-height:0 !important; height:auto !important;}
+    [data-sticky]{position:relative !important; left:auto !important; top:auto !important; transform:none !important; width:100% !important; margin:0 0 16px 0 !important;}
+  }
+  @media (max-width:980px){
+    [data-layout]{grid-template-columns:1fr !important; gap:0 !important; padding:0 22px !important;}
+    [data-side]{position:static !important; height:auto !important; padding:70px 0 32px !important; border-bottom:1px solid rgba(255,255,255,0.09);}
+    [data-side-inner]{display:block !important; min-height:auto !important; max-width:620px !important;}
+    [data-side-inner]>div:last-child{margin-top:36px !important;}
+    [data-mw-row]{grid-template-columns:auto 1fr !important;}
+    [data-mw-svc]{display:none !important;}
+    [data-2col]{grid-template-columns:1fr !important;}
+    [data-principles]>div{border-right:none !important;}
+  }
+  @media (max-width:600px){
+    [data-layout]{padding:0 16px !important;}
+    [data-metarow]{gap:16px 0 !important;}
+    [data-metarow]>div{flex:1 1 45% !important; min-width:0 !important;}
+    [data-toprightcta]{padding:8px 13px !important; font-size:0.78rem !important;}
+    button[aria-label="Toggle dark / light mode"]{width:38px !important; height:38px !important; right:16px !important; bottom:18px !important;}
+  }
+</style>
+</helmet>
+
+<div id="root" data-theme="dark" style="--bg:#09090A; --line:rgba(255,255,255,0.09); --line2:rgba(255,255,255,0.06); --text:#EAEAEA; --muted:#8C8C92; --faint:#5A5A62; --green:#67C28C; --chip:rgba(255,255,255,0.045); --panel:#15151A; --inv-bg:#F4F4F2; --inv-text:#0c0c0d; --dock-bg:rgba(18,18,20,0.82); --grid-line:rgba(255,255,255,0.05); --card-glass:rgba(20,21,22,0.86); background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; min-height:100vh; position:relative;">
+
+  <!-- grid background: crisp at bottom, fades toward top -->
+  <div aria-hidden="true" style="position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size:64px 64px; -webkit-mask-image:linear-gradient(to top, #000 0%, rgba(0,0,0,0.65) 32%, rgba(0,0,0,0) 72%); mask-image:linear-gradient(to top, #000 0%, rgba(0,0,0,0.65) 32%, rgba(0,0,0,0) 72%);"></div>
+
+  <!-- theme toggle -->
+  <button onClick="{{ toggleTheme }}" aria-label="Toggle dark / light mode" style="position:fixed; bottom:24px; right:24px; z-index:80; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--dock-bg); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); color:var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 40px rgba(0,0,0,0.4); transition:border-color .2s ease, background .4s ease, color .4s ease;" style-hover="border-color:rgba(140,140,146,0.55)">
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path></svg>
+    </sc-if>
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"></path></svg>
+    </sc-if>
+  </button>
+
+  <div data-layout="" style="position:relative; z-index:1; display:grid; grid-template-columns:340px 1fr; gap:64px; max-width:1220px; margin:0 auto; padding:0 26px;">
+
+    <!-- LEFT STICKY SIDEBAR -->
+    <aside data-side="" style="position:sticky; top:0; align-self:start; height:100vh; padding:30px 0;">
+      <div data-side-inner="" style="display:flex; flex-direction:column; height:100%; min-height:560px;">
+        <div>
+          <a href="index.html#work" aria-label="Back to all work" style="width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--chip); display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--text); margin-bottom:36px; transition:border-color .2s ease;" style-hover="border-color:rgba(255,255,255,0.3)">←</a>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; color:var(--faint); margin-bottom:18px;">CASE STUDY</div>
+          <h1 style="font-size:clamp(2.2rem,3.4vw,3.1rem); font-weight:600; line-height:1.06; letter-spacing:-0.025em; margin:0 0 18px; color:var(--text);">Designing Efficiency</h1>
+          <p style="font-size:1rem; line-height:1.6; color:var(--muted); margin:0; max-width:42ch;">Building a unified warehouse &amp; transport management system to replace manual processes and cut logistics costs at one of Indonesia's largest aquaculture startups.</p>
+        </div>
+
+        <div style="margin-top:auto; padding-top:48px;">
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; color:var(--faint); margin-bottom:18px;">TABLE OF CONTENTS</div>
+          <nav id="toc" style="display:flex; flex-direction:column; gap:2px;">
+            <a href="#s1" data-toc="#s1" style="display:flex; gap:12px; align-items:baseline; padding:7px 0; font-size:0.92rem; color:var(--muted); transition:color .2s ease;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--faint);">01</span><span>The context</span></a>
+            <a href="#s2" data-toc="#s2" style="display:flex; gap:12px; align-items:baseline; padding:7px 0; font-size:0.92rem; color:var(--muted); transition:color .2s ease;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--faint);">02</span><span>Scaling fast, stuck in manual processes</span></a>
+            <a href="#s3" data-toc="#s3" style="display:flex; gap:12px; align-items:baseline; padding:7px 0; font-size:0.92rem; color:var(--muted); transition:color .2s ease;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--faint);">03</span><span>Understanding the real workflows</span></a>
+            <a href="#s4" data-toc="#s4" style="display:flex; gap:12px; align-items:baseline; padding:7px 0; font-size:0.92rem; color:var(--muted); transition:color .2s ease;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--faint);">04</span><span>Designing a unified system</span></a>
+            <a href="#s5" data-toc="#s5" style="display:flex; gap:12px; align-items:baseline; padding:7px 0; font-size:0.92rem; color:var(--muted); transition:color .2s ease;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--faint);">05</span><span>Building the essentials</span></a>
+            <a href="#s6" data-toc="#s6" style="display:flex; gap:12px; align-items:baseline; padding:7px 0; font-size:0.92rem; color:var(--muted); transition:color .2s ease;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--faint);">06</span><span>The impact</span></a>
+            <a href="#s7" data-toc="#s7" style="display:flex; gap:12px; align-items:baseline; padding:7px 0; font-size:0.92rem; color:var(--muted); transition:color .2s ease;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--faint);">07</span><span>What I learned</span></a>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLL COLUMN -->
+    <main style="padding:30px 0 56px; min-width:0;">
+
+      <!-- HERO IMAGE -->
+      <section id="overview" style="padding-top:8px;">
+        <div style="width:100%; aspect-ratio:16/10; border:1px solid var(--line); border-radius:14px; overflow:hidden;">
+          <img src="uploads/cs-hero.png" alt="Dibalik Gudang — eFishery WMS inventory dashboard" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;">
+        </div>
+
+        <!-- horizontal meta row -->
+        <div data-metarow="" style="display:flex; flex-wrap:wrap; gap:14px 0; margin-top:24px; padding:20px 0; border-top:1px solid var(--line2); border-bottom:1px solid var(--line2);">
+          <div style="flex:1; min-width:120px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.06em; color:var(--faint); margin-bottom:6px;">CLIENT</div>
+            <div style="font-size:0.92rem; color:var(--text);">eFishery</div>
+          </div>
+          <div style="flex:1; min-width:120px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.06em; color:var(--faint); margin-bottom:6px;">ROLE</div>
+            <div style="font-size:0.92rem; color:var(--text);">Product Designer</div>
+          </div>
+          <div style="flex:1; min-width:90px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.06em; color:var(--faint); margin-bottom:6px;">YEAR</div>
+            <div style="font-size:0.92rem; color:var(--text);">2024 - 2025</div>
+          </div>
+          
+          <div style="flex:1; min-width:110px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.06em; color:var(--faint); margin-bottom:6px;">PLATFORM</div>
+            <div style="font-size:0.92rem; color:var(--text);">Internal web tools</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 The context -->
+      <section id="s1" style="margin-top:56px; scroll-margin-top:30px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; color:var(--green); margin-bottom:18px;">01 · CONTEXT</div>
+        <h2 style="font-size: clamp(1.7rem,2.8vw,2.5rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 26px">Scaling aquaculture, one logistics fix at a time</h2>
+        <p style="font-size:clamp(1.02rem,1.4vw,1.15rem); line-height:1.7; color:var(--muted); margin:0 0 20px; max-width:74ch;">eFishery is one of Indonesia's leading aquaculture startups, and scaling sustainably depends on logistics that can keep up. Over several years there, I designed the internal tools behind that operation, specifically the <strong style="color:var(--text); font-weight:600;">warehouse and transport management systems</strong>.</p>
+        <p style="font-size:clamp(1.02rem,1.4vw,1.15rem); line-height:1.7; color:var(--muted); margin:0; max-width:74ch;">These tools were critical to reducing operational costs while improving productivity across teams; a line of work that fed directly into the company's bottom line.</p>
+      </section>
+
+      <!-- 02 The problem -->
+      <section id="s2" style="margin-top:96px; scroll-margin-top:30px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; color:var(--green); margin-bottom:18px;">02 · THE PROBLEM</div>
+        <h2 style="font-size:clamp(1.7rem,2.8vw,2.5rem); font-weight:600; line-height:1.08; letter-spacing:-0.025em; margin:0 0 26px;">Scaling fast, but stuck in manual processes</h2>
+        <p style="font-size:clamp(1.02rem,1.4vw,1.15rem); line-height:1.7; color:var(--muted); margin:0 0 40px; max-width:74ch;">eFishery was growing quickly, but its supply-chain operations hadn't kept pace. Warehouse teams tracked inventory in <strong style="color:var(--text); font-weight:600;">manual spreadsheets</strong> that turned chaotic on the ground, while transport recapped every shipping order by hand in a <strong style="color:var(--text); font-weight:600;">Slack channel</strong>. What looked like small frictions were really roadblocks to scalability and cost efficiency.</p>
+
+        <div data-board="" style="position:relative; min-height:520px; margin-bottom:8px;">
+          <div data-sticky="" style="position:absolute; left:6px; top:14px; transform:rotate(-3deg); width:248px; padding:22px 22px 26px; border-radius:6px 6px 10px 6px; background:linear-gradient(150deg,#FBE94A,#F4DE2E); box-shadow:0 18px 38px rgba(0,0,0,0.42); border:1px solid rgba(0,0,0,0.06);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(0,0,0,0.5); margin-bottom:14px;">Warehouse</div>
+            <p style="margin:0; font-family:'Patrick Hand',cursive; font-size:1.32rem; line-height:1.28; color:#1a1a1a;">Inventory was often inaccurate from manual input, causing stock discrepancies.</p>
+          </div>
+          <div data-sticky="" style="position:absolute; left:300px; top:0; transform:rotate(2deg); width:248px; padding:22px 22px 26px; border-radius:6px 6px 6px 10px; background:linear-gradient(150deg,#FBE94A,#F4DE2E); box-shadow:0 18px 38px rgba(0,0,0,0.42); border:1px solid rgba(0,0,0,0.06);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(0,0,0,0.5); margin-bottom:14px;">Warehouse</div>
+            <p style="margin:0; font-family:'Patrick Hand',cursive; font-size:1.32rem; line-height:1.28; color:#1a1a1a;">No real-time tracking made it hard to respond to urgent sourcing needs.</p>
+          </div>
+          <div data-sticky="" style="position:absolute; left:596px; top:24px; transform:rotate(-2deg); width:248px; padding:22px 22px 26px; border-radius:6px 6px 10px 6px; background:linear-gradient(150deg,#FBE94A,#F4DE2E); box-shadow:0 18px 38px rgba(0,0,0,0.42); border:1px solid rgba(0,0,0,0.06);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(0,0,0,0.5); margin-bottom:14px;">Warehouse</div>
+            <p style="margin:0; font-family:'Patrick Hand',cursive; font-size:1.32rem; line-height:1.28; color:#1a1a1a;">Inefficient picking and storage slowed down fulfilling internal requests.</p>
+          </div>
+          <div data-sticky="" style="position:absolute; left:64px; top:262px; transform:rotate(3deg); width:248px; padding:22px 22px 26px; border-radius:6px 6px 6px 10px; background:linear-gradient(150deg,#F7E13C,#EFD41E); box-shadow:0 18px 38px rgba(0,0,0,0.42); border:1px solid rgba(0,0,0,0.06);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(0,0,0,0.5); margin-bottom:14px;">Transport</div>
+            <p style="margin:0; font-family:'Patrick Hand',cursive; font-size:1.32rem; line-height:1.28; color:#1a1a1a;">Manual route planning produced suboptimal routes and higher fuel costs.</p>
+          </div>
+          <div data-sticky="" style="position:absolute; left:360px; top:280px; transform:rotate(-3deg); width:248px; padding:22px 22px 26px; border-radius:6px 6px 10px 6px; background:linear-gradient(150deg,#F7E13C,#EFD41E); box-shadow:0 18px 38px rgba(0,0,0,0.42); border:1px solid rgba(0,0,0,0.06);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(0,0,0,0.5); margin-bottom:14px;">Transport</div>
+            <p style="margin:0; font-family:'Patrick Hand',cursive; font-size:1.32rem; line-height:1.28; color:#1a1a1a;">Limited visibility into fleet performance led to inconsistent service.</p>
+          </div>
+          <div data-sticky="" style="position:absolute; left:632px; top:256px; transform:rotate(2.5deg); width:248px; padding:22px 22px 26px; border-radius:6px 6px 6px 10px; background:linear-gradient(150deg,#F7E13C,#EFD41E); box-shadow:0 18px 38px rgba(0,0,0,0.42); border:1px solid rgba(0,0,0,0.06);">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(0,0,0,0.5); margin-bottom:14px;">Transport</div>
+            <p style="margin:0; font-family:'Patrick Hand',cursive; font-size:1.32rem; line-height:1.28; color:#1a1a1a;">Disconnected driver and ops communication caused delays and errors.</p>
+          </div>
+        </div>
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--faint); margin:0 0 4px; display:flex; align-items:center; gap:7px;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9l3 3l-3 3"></path><path d="M15 12h6"></path><path d="M6 9l-3 3l3 3"></path><path d="M3 12h6"></path><path d="M9 18l3 3l3 -3"></path><path d="M12 15v6"></path><path d="M9 6l3 -3l3 3"></path><path d="M12 3v6"></path></svg>Drag the notes around</p>
+
+        <div style="margin-top:52px;">
+          <h3 style="font-size:clamp(1.25rem,1.9vw,1.6rem); font-weight:600; line-height:1.2; letter-spacing:-0.02em; margin:0 0 32px; max-width:48ch;">When growth outpaced the spreadsheet, the work lived in worksheets and Slack threads.</h3>
+          <div data-2col="" style="display:grid; grid-template-columns:1fr 1fr; gap:24px; justify-items:center; align-items:start;">
+            <figure onClick="{{ openSlack }}" style="margin:0; cursor:pointer; background:#FFFFFF; padding:14px 14px 0; border-radius:3px; box-shadow:0 2px 6px rgba(0,0,0,0.06), 0 10px 22px rgba(0,0,0,0.10), 0 24px 50px rgba(0,0,0,0.12); transform:rotate(-2.2deg); transition:transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease; max-width:340px; width:100%;" style-hover="transform:rotate(0deg) scale(1.02); box-shadow:0 4px 10px rgba(0,0,0,0.07), 0 16px 32px rgba(0,0,0,0.12), 0 34px 64px rgba(0,0,0,0.16)">
+              <div style="width:100%; aspect-ratio:1/1; overflow:hidden; background:#111;">
+                <img src="uploads/cs-before-slack.png" alt="Manual worksheet in Google Sheets for monitoring warehouse data" style="width:100%; height:100%; object-fit:cover; display:block;">
+              </div>
+              <figcaption style="font-family:'Patrick Hand',cursive; font-size:1.12rem; line-height:1.25; color:#2a2a2a; text-align:center; padding:16px 8px 20px;">Manual worksheet for monitoring data warehouse</figcaption>
+            </figure>
+            <figure onClick="{{ openWorksheet }}" style="margin:0; cursor:pointer; background:#FFFFFF; padding:14px 14px 0; border-radius:3px; box-shadow:0 2px 6px rgba(0,0,0,0.06), 0 10px 22px rgba(0,0,0,0.10), 0 24px 50px rgba(0,0,0,0.12); transform:rotate(2.4deg); transition:transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease; max-width:340px; width:100%;" style-hover="transform:rotate(0deg) scale(1.02); box-shadow:0 4px 10px rgba(0,0,0,0.07), 0 16px 32px rgba(0,0,0,0.12), 0 34px 64px rgba(0,0,0,0.16)">
+              <div style="width:100%; aspect-ratio:1/1; overflow:hidden; background:#111;">
+                <img src="uploads/cs-before-worksheet.png" alt="Manual shipping-order recap inside a Slack channel" style="width:100%; height:100%; object-fit:cover; display:block;">
+              </div>
+              <figcaption style="font-family:'Patrick Hand',cursive; font-size:1.12rem; line-height:1.25; color:#2a2a2a; text-align:center; padding:16px 8px 20px;">Manual recap of shipping orders using a Slack channel</figcaption>
+            </figure>
+          </div>
+          <p style="font-size:0.84rem; color:var(--faint); margin:22px 0 0; text-align:center;">Tap a photo to view it full-size.</p>
+        </div>
+      </section>
+
+      <!-- Lightbox -->
+      <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ closeLightbox }}" style="position:fixed; inset:0; z-index:200; background:rgba(8,8,10,0.88); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:clamp(20px,5vw,72px);">
+          <button onClick="{{ closeLightbox }}" aria-label="Close" style="position:fixed; top:22px; right:22px; width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,0.22); background:rgba(255,255,255,0.08); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s ease;" style-hover="background:rgba(255,255,255,0.18)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+          </button>
+          <figure style="margin:0; max-width:100%; max-height:100%; display:flex; flex-direction:column; align-items:center; gap:18px;">
+            {{ lightboxImg }}
+            <figcaption style="font-size:0.9rem; color:rgba(255,255,255,0.72); text-align:center; max-width:60ch;">{{ lightboxAlt }}</figcaption>
+          </figure>
+        </div>
+      </sc-if>
+
+      <!-- 03 Research -->
+      <section id="s3" style="margin-top:96px; scroll-margin-top:30px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; color:var(--green); margin-bottom:18px;">03 · RESEARCH</div>
+        <h2 style="font-size:clamp(1.7rem,2.8vw,2.5rem); font-weight:600; line-height:1.08; letter-spacing:-0.025em; margin:0 0 26px;">Understanding the real workflows</h2>
+        <p style="font-size:clamp(1.02rem,1.4vw,1.15rem); line-height:1.7; color:var(--muted); margin:0 0 40px; max-width:74ch;">I started on the ground, observing workflows, interviewing warehouse operators and drivers, and gathering their pain points. The takeaway was consistent: they needed <strong style="color:var(--text); font-weight:600;">integrated tools to replace the manual work</strong>, something faster, with less human error, and data they could actually trust.</p>
+
+        <div style="margin-bottom:48px;">
+          <div data-2col="" style="display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:end; justify-items:center;">
+            <img src="uploads/cs-research-1.png" alt="Visiting the warehouse and reviewing shipping documents with the ops team" style="width:100%; max-width:420px; height:auto; display:block;">
+            <img src="uploads/cs-research-2.png" alt="Walking the warehouse floor and observing inbound and outbound handling" style="width:100%; max-width:420px; height:auto; display:block;">
+          </div>
+          <p style="font-size:0.86rem; font-style:italic; color:var(--faint); margin:24px 0 0; text-align:center;">Visiting the warehouse and interviewing ops teams to understand the real, on-the-ground workflow.</p>
+        </div>
+
+        <h3 style="font-size:1.3rem; font-weight:600; letter-spacing:-0.01em; margin:0 0 16px;">A problem I didn't expect</h3>
+        <p style="font-size:1rem; line-height:1.7; color:var(--muted); margin:0 0 18px; max-width:74ch;">Partway through, I hit a different problem. There was <strong style="color:var(--text); font-weight:600;">no shared alignment</strong> on how things actually worked; processes lived in people's heads and were passed on verbally, with no documentation. That created siloed workflows, and assumptions (including mine) that the products were already aligned when they weren't.</p>
+        <p style="font-size:1rem; line-height:1.7; color:var(--muted); margin:0 0 40px; max-width:74ch;">So I took the initiative with the design team to document everything in <strong style="color:var(--text); font-weight:600;">Miro</strong>, pulling PMs into one forum and mapping every end-to-end process across warehouse and transport operations.</p>
+
+        <div>
+          <div style="width:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--chip);">
+            <img src="uploads/cs-external-transactions.png" alt="External transactions activity map — Source to Pay, Order to Collection, Record to Report" style="width:100%; height:auto; display:block;">
+          </div>
+          <p style="font-size:0.86rem; font-style:italic; color:var(--faint); margin:14px 0 32px; text-align:center;">Activity map of the external-transaction process — stages, actors, touchpoints, and problems across the chain.</p>
+
+          <div style="width:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--chip);">
+            <img src="uploads/cs-shipment-flow.png" alt="End-to-end shipment flow — pre-shipment, on shipment, post-shipment" style="width:100%; height:auto; display:block;">
+          </div>
+          <p style="font-size:0.86rem; font-style:italic; color:var(--faint); margin:14px 0 0; text-align:center;">The end-to-end shipment flow mapped with product and ops teams — pre-shipment through post-shipment.</p>
+        </div>
+      </section>
+
+      <!-- 04 The approach -->
+      <section id="s4" style="margin-top:96px; scroll-margin-top:30px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; color:var(--green); margin-bottom:18px;">04 · THE APPROACH</div>
+        <h2 style="font-size:clamp(1.7rem,2.8vw,2.5rem); font-weight:600; line-height:1.08; letter-spacing:-0.025em; margin:0 0 26px;">Designing a unified system</h2>
+        <p style="font-size:clamp(1.02rem,1.4vw,1.15rem); line-height:1.7; color:var(--muted); margin:0 0 40px; max-width:74ch;">The goal became clear: one system that connects warehouse and transport operations, provides real-time visibility, streamlines the workflows, and cuts operational cost. Four principles guided every decision.</p>
+
+        <div data-2col="" data-principles="" style="display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); border-radius:16px; overflow:hidden;">
+          <div style="padding:28px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--panel);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:block; margin-bottom:16px;"><path d="M9 15l6 -6"></path><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"></path><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"></path></svg>
+            <h4 style="font-size:1.2rem; font-weight:600; margin:0 0 10px;">Integration</h4>
+            <p style="font-size:0.95rem; line-height:1.6; color:var(--muted); margin:0;">One platform to unify the supply-chain process.</p>
+          </div>
+          <div style="padding:28px; border-bottom:1px solid var(--line); background:var(--panel);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:block; margin-bottom:16px;"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"></path><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path></svg>
+            <h4 style="font-size:1.2rem; font-weight:600; margin:0 0 10px;">Automation</h4>
+            <p style="font-size:0.95rem; line-height:1.6; color:var(--muted); margin:0;">Replace manual steps with automated systems to minimize errors and save time.</p>
+          </div>
+          <div style="padding:28px; border-right:1px solid var(--line); background:var(--panel);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:block; margin-bottom:16px;"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M9 10l.01 0"></path><path d="M15 10l.01 0"></path><path d="M9.5 15a3.5 3.5 0 0 0 5 0"></path></svg>
+            <h4 style="font-size:1.2rem; font-weight:600; margin:0 0 10px;">Intuitive</h4>
+            <p style="font-size:0.95rem; line-height:1.6; color:var(--muted); margin:0;">Interfaces simple enough to need minimal training.</p>
+          </div>
+          <div style="padding:28px; background:var(--panel);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:block; margin-bottom:16px;"><path d="M3 17l6 -6l4 4l8 -8"></path><path d="M14 7l7 0l0 7"></path></svg>
+            <h4 style="font-size:1.2rem; font-weight:600; margin:0 0 10px;">Scalable</h4>
+            <p style="font-size:0.95rem; line-height:1.6; color:var(--muted); margin:0;">A system that grows with the company's expansion plans.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 The solution -->
+      <section id="s5" style="margin-top:96px; scroll-margin-top:30px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; color:var(--green); margin-bottom:18px;">05 · THE SOLUTION</div>
+        <h2 style="font-size:clamp(1.7rem,2.8vw,2.5rem); font-weight:600; line-height:1.08; letter-spacing:-0.025em; margin:0 0 26px;">Building the essentials</h2>
+        <p style="font-size:clamp(1.02rem,1.4vw,1.15rem); line-height:1.7; color:var(--muted); margin:0 0 44px; max-width:74ch;">We focused on the essentials first: inventory stock recaps, synchronized order recording, and keeping orders, stock, and shipping in sync. The result was two connected products: <strong style="color:var(--text); font-weight:600;">Dibalik Gudang</strong> (the warehouse system) and the <strong style="color:var(--text); font-weight:600;">transport management system</strong>.</p>
+
+        <h3 style="font-size:1.3rem; font-weight:600; letter-spacing:-0.01em; margin:0 0 16px;">WMS · Dibalik Gudang</h3>
+        <p style="font-size:1rem; line-height:1.7; color:var(--muted); margin:0 0 32px; max-width:74ch;">Real-time data tracking replaced spreadsheet guesswork. A <strong style="color:var(--text); font-weight:600;">stock-movement view</strong> shows inventory distribution as it happens, and an <strong style="color:var(--text); font-weight:600;">inventory dashboard</strong> monitors performance across each warehouse. <strong style="color:var(--text); font-weight:600;">Stock opname</strong> matches physical stock against system records, while <strong style="color:var(--text); font-weight:600;">outbound shipping</strong> tracks shipment status, integrated directly with the TMS.</p>
+        <div>
+          <div style="display:flex; flex-direction:column; gap:40px;">
+            <figure onClick="{{ openWmsInventory }}" style="margin:0; cursor:pointer;">
+              <div style="width:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--chip); transition:border-color .2s ease;" style-hover="border-color:var(--green)">
+                <img src="uploads/wms-inventory.png" alt="Inventory dashboard to monitor performance in each warehouse" style="width:100%; height:auto; display:block;">
+              </div>
+              <figcaption style="font-size:0.9rem; font-style:italic; line-height:1.5; color:var(--faint); margin:14px 0 0; text-align:center;">Inventory dashboard to monitor performance in each warehouse.</figcaption>
+            </figure>
+            <figure onClick="{{ openWmsMovement }}" style="margin:0; cursor:pointer;">
+              <div style="width:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--chip); transition:border-color .2s ease;" style-hover="border-color:var(--green)">
+                <img src="uploads/wms-movement.png" alt="Stock movement to show inventory distribution in real-time" style="width:100%; height:auto; display:block;">
+              </div>
+              <figcaption style="font-size:0.9rem; font-style:italic; line-height:1.5; color:var(--faint); margin:14px 0 0; text-align:center;">Stock movement to show inventory distribution in real-time.</figcaption>
+            </figure>
+            <figure onClick="{{ openWmsShipping }}" style="margin:0; cursor:pointer;">
+              <div style="width:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--chip); transition:border-color .2s ease;" style-hover="border-color:var(--green)">
+                <img src="uploads/wms-shipping.png" alt="Outbound shipping to monitor the shipments status" style="width:100%; height:auto; display:block;">
+              </div>
+              <figcaption style="font-size:0.9rem; font-style:italic; line-height:1.5; color:var(--faint); margin:14px 0 0; text-align:center;">Outbound shipping to monitor the shipments status — integrated with the transport management system.</figcaption>
+            </figure>
+            <figure onClick="{{ openWmsOpname }}" style="margin:0; cursor:pointer;">
+              <div style="width:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--chip); transition:border-color .2s ease;" style-hover="border-color:var(--green)">
+                <img src="uploads/wms-opname.png" alt="Stock opname enables accurate inventory by matching physical stock with system records" style="width:100%; height:auto; display:block;">
+              </div>
+              <figcaption style="font-size:0.9rem; font-style:italic; line-height:1.5; color:var(--faint); margin:14px 0 0; text-align:center;">Stock opname enables accurate inventory by matching physical stock with system records.</figcaption>
+            </figure>
+          </div>
+          <p style="font-size:0.84rem; color:var(--faint); margin:28px 0 0; text-align:center;">Tap any screen to view it full-size.</p>
+        </div>
+
+        <h3 style="font-size:1.3rem; font-weight:600; letter-spacing:-0.01em; margin:48px 0 16px;">TMS · Transport Management</h3>
+        <p style="font-size:1rem; line-height:1.7; color:var(--muted); margin:0 0 32px; max-width:74ch;">On the transport side, a <strong style="color:var(--text); font-weight:600;">delivery order</strong> carries the details of each delivery (items, quantities, routes, status) while a <strong style="color:var(--text); font-weight:600;">shipping order</strong> gives one centralized view of all active orders. <strong style="color:var(--text); font-weight:600;">Route planning</strong> optimizes for distance, traffic, and priority to lower fleet costs, and <strong style="color:var(--text); font-weight:600;">document review</strong> lets warehouse managers validate shipping documents efficiently.</p>
+        <div>
+          <div style="display:flex; flex-direction:column; gap:40px;">
+            <figure onClick="{{ openTmsShipping }}" style="margin:0; cursor:pointer;">
+              <div style="width:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--chip); transition:border-color .2s ease;" style-hover="border-color:var(--green)">
+                <img src="uploads/tms-shipping.png" alt="Shipping order provides a centralized view of all active orders" style="width:100%; height:auto; display:block;">
+              </div>
+              <figcaption style="font-size:0.9rem; font-style:italic; line-height:1.5; color:var(--faint); margin:14px 0 0; text-align:center;">Shipping order provides a centralized view of all active orders, keeping inventory and delivery processes in sync.</figcaption>
+            </figure>
+            <figure onClick="{{ openTmsDelivery }}" style="margin:0; cursor:pointer;">
+              <div style="width:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--chip); transition:border-color .2s ease;" style-hover="border-color:var(--green)">
+                <img src="uploads/tms-delivery.png" alt="Delivery order provides information on each delivery" style="width:100%; height:auto; display:block;">
+              </div>
+              <figcaption style="font-size:0.9rem; font-style:italic; line-height:1.5; color:var(--faint); margin:14px 0 0; text-align:center;">Delivery order provides information on each delivery — items, quantities, routes, and status.</figcaption>
+            </figure>
+            <figure onClick="{{ openTmsDocument }}" style="margin:0; cursor:pointer;">
+              <div style="width:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--chip); transition:border-color .2s ease;" style-hover="border-color:var(--green)">
+                <img src="uploads/tms-document.png" alt="Document review for the approval process" style="width:100%; height:auto; display:block;">
+              </div>
+              <figcaption style="font-size:0.9rem; font-style:italic; line-height:1.5; color:var(--faint); margin:14px 0 0; text-align:center;">Document review lets warehouse managers review and validate shipping documents efficiently.</figcaption>
+            </figure>
+            <figure onClick="{{ openTmsRoute }}" style="margin:0; cursor:pointer;">
+              <div style="width:100%; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--chip); transition:border-color .2s ease;" style-hover="border-color:var(--green)">
+                <img src="uploads/tms-route.png" alt="Route planning optimizes delivery routes" style="width:100%; height:auto; display:block;">
+              </div>
+              <figcaption style="font-size:0.9rem; font-style:italic; line-height:1.5; color:var(--faint); margin:14px 0 0; text-align:center;">Route planning optimizes delivery routes by distance, traffic, and priority — reducing fleet costs and ensuring on-time deliveries.</figcaption>
+            </figure>
+          </div>
+          <p style="font-size:0.84rem; color:var(--faint); margin:28px 0 0; text-align:center;">Tap any screen to view it full-size.</p>
+        </div>
+      </section>
+
+      <!-- 06 The impact -->
+      <section id="s6" style="margin-top:96px; scroll-margin-top:30px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; color:var(--green); margin-bottom:18px;">06 · THE IMPACT</div>
+        <h2 style="font-size:clamp(1.7rem,2.8vw,2.5rem); font-weight:600; line-height:1.08; letter-spacing:-0.025em; margin:0 0 26px;">Measurable results</h2>
+        <p style="font-size:clamp(1.02rem,1.4vw,1.15rem); line-height:1.7; color:var(--muted); margin:0 0 44px; max-width:74ch;">After release, the platform delivered real operational gains, and lifted productivity for the teams using it every day.</p>
+
+        <div data-2col="" style="display:grid; grid-template-columns:repeat(3,1fr); gap:28px 24px;">
+          <div style="border-top:1px solid var(--green); padding-top:18px;">
+            <div style="font-size:2.6rem; font-weight:700; letter-spacing:-0.03em; line-height:1;">~40<span style="font-size:1.3rem; font-weight:600;">%</span></div>
+            <p style="font-size:0.92rem; line-height:1.55; color:var(--muted); margin:14px 0 0;">fewer inventory discrepancies, via tracking and automated stock updates.</p>
+          </div>
+          <div style="border-top:1px solid var(--green); padding-top:18px;">
+            <div style="font-size:2.6rem; font-weight:700; letter-spacing:-0.03em; line-height:1;">25<span style="font-size:1.3rem; font-weight:600;">%</span></div>
+            <p style="font-size:0.92rem; line-height:1.55; color:var(--muted); margin:14px 0 0;">lower shipment costs, by cutting unnecessary routes through automated planning.</p>
+          </div>
+          <div style="border-top:1px solid var(--green); padding-top:18px;">
+            <div style="font-size:2.6rem; font-weight:700; letter-spacing:-0.03em; line-height:1;">30<span style="font-size:1.3rem; font-weight:600;">%</span></div>
+            <p style="font-size:0.92rem; line-height:1.55; color:var(--muted); margin:14px 0 0;">faster deliveries and fewer delays, improving the SLA.</p>
+          </div>
+        </div>
+
+        <p style="font-size:1rem; line-height:1.7; color:var(--muted); margin:44px 0 36px; max-width:74ch;">Beyond the numbers, warehouse staff could finish tasks without manual spreadsheet recaps, and I gathered direct feedback from the people using it daily.</p>
+
+        <div style="display:flex; flex-direction:column; gap:24px;">
+          <blockquote style="margin:0; border-left:2px solid var(--green); padding:4px 0 4px 22px;">
+            <p style="font-size:1.02rem; font-style:italic; line-height:1.6; color:var(--text); margin:0 0 14px; max-width:62ch;">"Saya jadi gampang buat monitor dan review dokumen pengirimannya nih, beda sama sebelum pakai TMS, dulu harus ngecek satu per satu DO-nya, repot kalau ada pengiriman multiple. Di TMS jadi lebih gampang."</p>
+            <div style="font-size:0.84rem; color:var(--muted);"><strong style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:var(--text); letter-spacing:0.02em;">Abdur Rahim</strong> · Logistics Lead</div>
+          </blockquote>
+          <blockquote style="margin:0; border-left:2px solid var(--green); padding:4px 0 4px 22px;">
+            <p style="font-size:1.02rem; font-style:italic; line-height:1.6; color:var(--text); margin:0 0 14px; max-width:62ch;">"Kerjaan saya jadi cepet beres karena udah nggak pakai Google Sheet manual lagi, dulu loadingnya lama banget. Sekarang lebih enak, udah integrasi sama WMS, jadi mantau stock-nya bisa real-time."</p>
+            <div style="font-size:0.84rem; color:var(--muted);"><strong style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:var(--text); letter-spacing:0.02em;">Rina Anastasya</strong> · Logistics Team, East</div>
+          </blockquote>
+          <blockquote style="margin:0; border-left:2px solid var(--green); padding:4px 0 4px 22px;">
+            <p style="font-size:1.02rem; font-style:italic; line-height:1.6; color:var(--text); margin:0 0 14px; max-width:62ch;">"Setelah migrasi ke WMS, gampang buat rekap orderan pakan yang masuk, monitor stock in-out juga nggak perlu Google Sheet yang berat itu lagi. Apalagi sekarang udah nyambung sama TMS, jadi kalau mau request pengiriman bisa langsung lewat WMS aja."</p>
+            <div style="font-size:0.84rem; color:var(--muted);"><strong style="font-family:'IBM Plex Mono',monospace; font-weight:500; color:var(--text); letter-spacing:0.02em;">Akbar Habibie</strong> · Warehouse Dispatcher</div>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- 07 Reflections -->
+      <section id="s7" style="margin-top:96px; scroll-margin-top:30px;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; color:var(--green); margin-bottom:18px;">07 · REFLECTIONS</div>
+        <h2 style="font-size:clamp(1.7rem,2.8vw,2.5rem); font-weight:600; line-height:1.08; letter-spacing:-0.025em; margin:0 0 32px;">What I learned</h2>
+        <div>
+          <div style="display:grid; grid-template-columns:40px 1fr; gap:8px 18px; padding:26px 0; border-top:1px solid var(--line2);">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.8rem; color:var(--green);">01</span>
+            <div>
+              <h4 style="font-size:1.15rem; font-weight:600; margin:0 0 8px;">Design can solve operational problems</h4>
+              <p style="font-size:0.96rem; line-height:1.65; color:var(--muted); margin:0; max-width:60ch;">Focusing on user needs and real constraints produced a tool that didn't just increase efficiency, it made the workflows themselves smoother.</p>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:40px 1fr; gap:8px 18px; padding:26px 0; border-top:1px solid var(--line2);">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.8rem; color:var(--green);">02</span>
+            <div>
+              <h4 style="font-size:1.15rem; font-weight:600; margin:0 0 8px;">Designing for invisibility</h4>
+              <p style="font-size:0.96rem; line-height:1.65; color:var(--muted); margin:0; max-width:60ch;">The best internal tools blend into daily routines. When a tool works well, it feels invisible; it just does its job and lets people focus on theirs.</p>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:40px 1fr; gap:8px 18px; padding:26px 0; border-top:1px solid var(--line2);">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.8rem; color:var(--green);">03</span>
+            <div>
+              <h4 style="font-size:1.15rem; font-weight:600; margin:0 0 8px;">Efficiency and empowerment go hand-in-hand</h4>
+              <p style="font-size:0.96rem; line-height:1.65; color:var(--muted); margin:0; max-width:60ch;">Automating manual work gave ops teams more control over their day, making them more confident and capable in their roles.</p>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:40px 1fr; gap:8px 18px; padding:26px 0; border-top:1px solid var(--line2); border-bottom:1px solid var(--line2);">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.8rem; color:var(--green);">04</span>
+            <div>
+              <h4 style="font-size:1.15rem; font-weight:600; margin:0 0 8px;">Documentation is a long-term investment</h4>
+              <p style="font-size:0.96rem; line-height:1.65; color:var(--muted); margin:0; max-width:60ch;">Clear documentation onboards new users and lets the team maintain and scale the system well after launch.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" style="margin-top:90px; padding-top:36px; border-top:1px solid var(--line);">
+        <h2 style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; font-weight:500; letter-spacing:0.12em; color:var(--muted); margin:0 0 30px;">CONTACT</h2>
+
+        <div>
+          <a href="mailto:maarief.syamsul12@gmail.com" style="display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 0; border-top:1px solid var(--line2);">
+            <span style="font-size:1.08rem; color:var(--text);">Email</span>
+            <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); color:var(--text); padding:10px 20px; border-radius:100px; font-size:0.9rem; font-weight:500; transition:border-color .2s ease;" style-hover="border-color:rgba(140,140,146,0.6)">Work with me <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg></span>
+          </a>
+          <a href="https://wa.me/6282120132205" target="_blank" rel="noopener" style="display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding:19px 0; border-top:1px solid var(--line2); transition:opacity .2s ease;" style-hover="opacity:0.7">
+            <span style="font-size:1.08rem; color:var(--text);">WhatsApp</span>
+            <span style="font-size:1.08rem; color:var(--muted); text-align:right;">+62 821 2013 2205</span>
+          </a>
+          <a href="https://linkedin.com/in/syamsularyy/" target="_blank" rel="noopener" style="display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding:19px 0; border-top:1px solid var(--line2); transition:opacity .2s ease;" style-hover="opacity:0.7">
+            <span style="font-size:1.08rem; color:var(--text);">LinkedIn</span>
+            <span style="font-size:1.08rem; color:var(--muted); text-align:right;">/syamsularyy</span>
+          </a>
+          <a href="uploads/cv.pdf" download="Syamsul Maarief CV.pdf" style="display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 0; border-top:1px solid var(--line2); border-bottom:1px solid var(--line2);">
+            <span style="font-size:1.08rem; color:var(--text);">Resume</span>
+            <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); color:var(--text); padding:10px 20px; border-radius:100px; font-size:0.9rem; font-weight:500; transition:border-color .2s ease;" style-hover="border-color:rgba(140,140,146,0.6)">Download PDF <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"></path><path d="M7 11l5 5l5 -5"></path><path d="M12 4l0 12"></path></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer style="margin-top:90px; padding-top:32px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:24px 40px; align-items:flex-start; font-size:0.82rem; color:var(--muted);">
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <span style="color:var(--faint);">Follow</span>
+          <div style="display:flex; gap:16px;">
+            <a href="https://linkedin.com/in/syamsularyy/" target="_blank" rel="noopener" style="color:var(--muted);" style-hover="color:var(--text)"><span style="display:inline-flex; align-items:center; gap:5px;">LinkedIn <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span></a>
+            <a href="mailto:maarief.syamsul12@gmail.com" style="color:var(--muted);" style-hover="color:var(--text)"><span style="display:inline-flex; align-items:center; gap:5px;">Email <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span></a>
+          </div>
+        </div>
+        <div style="margin-left:auto; text-align:right; color:var(--faint);">
+          <div>© 2026 Syamsul Ma'arief</div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- BOTTOM NAV removed for case study -->
+
+  <span id="top" style="position:absolute; top:0;"></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1220,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', lightbox: null };
+
+  THEMES = {
+    dark: {
+      '--bg': '#09090A', '--line': 'rgba(255,255,255,0.09)', '--line2': 'rgba(255,255,255,0.06)',
+      '--text': '#EAEAEA', '--muted': '#8C8C92', '--faint': '#5A5A62', '--green': '#67C28C',
+      '--chip': 'rgba(255,255,255,0.045)', '--panel': '#15151A', '--inv-bg': '#F4F4F2', '--inv-text': '#0c0c0d',
+      '--dock-bg': 'rgba(18,18,20,0.82)', '--grid-line': 'rgba(255,255,255,0.05)', '--card-glass': 'rgba(20,21,22,0.86)',
+    },
+    light: {
+      '--bg': '#F4F2EC', '--line': 'rgba(20,18,14,0.12)', '--line2': 'rgba(20,18,14,0.08)',
+      '--text': '#1A1814', '--muted': '#6A6458', '--faint': '#9A9384', '--green': '#3F9A66',
+      '--chip': 'rgba(20,18,14,0.035)', '--panel': '#ECE8DE', '--inv-bg': '#1A1814', '--inv-text': '#F4F2EC',
+      '--dock-bg': 'rgba(248,246,240,0.82)', '--grid-line': 'rgba(20,18,14,0.06)', '--card-glass': 'rgba(255,255,255,0.78)',
+    },
+  };
+
+  applyTheme(name) {
+    const root = document.getElementById('root');
+    if (!root) return;
+    const vars = this.THEMES[name] || this.THEMES.dark;
+    for (const k in vars) root.style.setProperty(k, vars[k]);
+    root.setAttribute('data-theme', name);
+    try { localStorage.setItem('pf-theme', name); } catch (e) {}
+  }
+
+  componentDidMount() {
+    let saved = 'dark';
+    try { saved = localStorage.getItem('pf-theme') || 'dark'; } catch (e) {}
+    this.applyTheme(saved);
+    if (saved !== this.state.theme) this.setState({ theme: saved });
+
+    const order = ['#s1', '#s2', '#s3', '#s4', '#s5', '#s6', '#s7'];
+    let active = null;
+
+    const highlight = (key) => {
+      document.querySelectorAll('#toc [data-toc]').forEach((a) => {
+        a.style.color = (a.getAttribute('data-toc') === key) ? 'var(--text)' : 'var(--muted)';
+      });
+    };
+
+    const scrollTop = () => window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+
+    const compute = () => {
+      const line = (window.innerHeight || 800) * 0.34;
+      let key = order[0];
+      for (const sel of order) {
+        const el = document.querySelector(sel);
+        if (el && el.getBoundingClientRect().top <= line) key = sel;
+      }
+      const doc = document.documentElement;
+      if ((window.innerHeight + scrollTop()) >= (doc.scrollHeight - 4)) key = order[order.length - 1];
+      if (key !== active) { active = key; highlight(key); }
+    };
+
+    this._scroll = () => {
+      if (this._tick) return;
+      this._tick = requestAnimationFrame(() => { this._tick = 0; compute(); });
+    };
+    window.addEventListener('scroll', this._scroll, { passive: true, capture: true });
+    document.addEventListener('scroll', this._scroll, { passive: true, capture: true });
+    requestAnimationFrame(compute);
+    this._init = setTimeout(compute, 300);
+
+    this.initStickies();
+
+    this._onKey = (e) => { if (e.key === 'Escape' && this.state.lightbox) this.setState({ lightbox: null }); };
+    window.addEventListener('keydown', this._onKey);
+  }
+
+  initStickies() {
+    const notes = Array.from(document.querySelectorAll('[data-sticky]'));
+    if (!notes.length) return;
+    const KEY = 'cs-stickies-v2';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+
+    // restore any saved positions
+    notes.forEach((n, i) => {
+      const p = saved[i];
+      if (p && typeof p.l === 'number') { n.style.left = p.l + 'px'; n.style.top = p.t + 'px'; }
+    });
+
+    const save = () => {
+      const data = {};
+      notes.forEach((n, i) => { data[i] = { l: parseFloat(n.style.left) || 0, t: parseFloat(n.style.top) || 0 }; });
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    };
+
+    let z = 20;
+    this._stickyCleanup = [];
+
+    notes.forEach((note) => {
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, pid = null;
+
+      const onDown = (e) => {
+        // ignore the responsive (mobile) stacked layout
+        if (getComputedStyle(note).position !== 'absolute') return;
+        dragging = true;
+        pid = e.pointerId;
+        note.style.zIndex = String(++z);
+        sx = e.clientX; sy = e.clientY;
+        ox = parseFloat(note.style.left) || 0;
+        oy = parseFloat(note.style.top) || 0;
+        try { note.setPointerCapture(pid); } catch (err) {}
+        e.preventDefault();
+      };
+      const onMove = (e) => {
+        if (!dragging) return;
+        note.style.left = (ox + e.clientX - sx) + 'px';
+        note.style.top = (oy + e.clientY - sy) + 'px';
+      };
+      const onUp = () => {
+        if (!dragging) return;
+        dragging = false;
+        try { note.releasePointerCapture(pid); } catch (err) {}
+        save();
+      };
+
+      note.addEventListener('pointerdown', onDown);
+      note.addEventListener('pointermove', onMove);
+      note.addEventListener('pointerup', onUp);
+      note.addEventListener('pointercancel', onUp);
+      this._stickyCleanup.push(() => {
+        note.removeEventListener('pointerdown', onDown);
+        note.removeEventListener('pointermove', onMove);
+        note.removeEventListener('pointerup', onUp);
+        note.removeEventListener('pointercancel', onUp);
+      });
+    });
+  }
+
+  componentWillUnmount() {
+    if (this._init) clearTimeout(this._init);
+    window.removeEventListener('scroll', this._scroll, { capture: true });
+    document.removeEventListener('scroll', this._scroll, { capture: true });
+    if (this._stickyCleanup) this._stickyCleanup.forEach((fn) => fn());
+    window.removeEventListener('keydown', this._onKey);
+  }
+
+  renderVals() {
+    const shots = {
+      slack: { src: 'uploads/cs-before-slack.png', alt: 'Manual worksheet for monitoring data warehouse' },
+      worksheet: { src: 'uploads/cs-before-worksheet.png', alt: 'Manual recap of shipping orders using a Slack channel' },
+      wmsInventory: { src: 'uploads/wms-inventory.png', alt: 'Inventory dashboard to monitor performance in each warehouse' },
+      wmsMovement: { src: 'uploads/wms-movement.png', alt: 'Stock movement to show inventory distribution in real-time' },
+      wmsShipping: { src: 'uploads/wms-shipping.png', alt: 'Outbound shipping to monitor the shipments status. Integrated with transport management system.' },
+      wmsOpname: { src: 'uploads/wms-opname.png', alt: 'Stock opname to enable accurate inventory by matching physical stock with system records' },
+      tmsShipping: { src: 'uploads/tms-shipping.png', alt: 'Shipping order provides a centralized view of all active orders' },
+      tmsDelivery: { src: 'uploads/tms-delivery.png', alt: 'Delivery order provides information on each delivery — items, quantities, routes, and status' },
+      tmsDocument: { src: 'uploads/tms-document.png', alt: 'Document review lets warehouse managers review and validate shipping documents' },
+      tmsRoute: { src: 'uploads/tms-route.png', alt: 'Route planning optimizes delivery routes by distance, traffic, and priority' },
+    };
+    const lb = this.state.lightbox ? shots[this.state.lightbox] : null;
+    return {
+      isDark: this.state.theme === 'dark',
+      isLight: this.state.theme === 'light',
+      openSlack: () => this.setState({ lightbox: 'slack' }),
+      openWorksheet: () => this.setState({ lightbox: 'worksheet' }),
+      openWmsInventory: () => this.setState({ lightbox: 'wmsInventory' }),
+      openWmsMovement: () => this.setState({ lightbox: 'wmsMovement' }),
+      openWmsShipping: () => this.setState({ lightbox: 'wmsShipping' }),
+      openWmsOpname: () => this.setState({ lightbox: 'wmsOpname' }),
+      openTmsShipping: () => this.setState({ lightbox: 'tmsShipping' }),
+      openTmsDelivery: () => this.setState({ lightbox: 'tmsDelivery' }),
+      openTmsDocument: () => this.setState({ lightbox: 'tmsDocument' }),
+      openTmsRoute: () => this.setState({ lightbox: 'tmsRoute' }),
+      closeLightbox: () => this.setState({ lightbox: null }),
+      lightboxOpen: !!lb,
+      lightboxImg: lb ? React.createElement('img', { src: lb.src, alt: lb.alt, style: { maxWidth: '100%', maxHeight: '78vh', objectFit: 'contain', borderRadius: '6px', boxShadow: '0 30px 80px rgba(0,0,0,0.5)' } }) : null,
+      lightboxAlt: lb ? lb.alt : '',
+      toggleTheme: () => {
+        const next = this.state.theme === 'dark' ? 'light' : 'dark';
+        this.applyTheme(next);
+        this.setState({ theme: next });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;}
+  body{margin:0;background:#09090A;}
+  a{color:inherit;text-decoration:none;}
+  input,textarea,select,button{font-family:inherit;}
+  textarea,input,select{outline:none;}
+  ::selection{background:#EAEAEA;color:#09090A;}
+  ::placeholder{color:#56565C;}
+  image-slot{display:block !important; width:100% !important; height:100% !important;}
+  .sc-host-x{width:100% !important; height:100% !important; display:block !important;}
+  @keyframes marqueeX{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .marquee-track{display:flex; width:max-content; align-items:center; will-change:transform;}
+  .marquee-mask{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
+  input:focus,textarea:focus,select:focus{border-color:rgba(255,255,255,0.28) !important;}
+  [data-btn]{transition:transform .28s cubic-bezier(.22,.68,.24,1), opacity .25s ease, border-color .25s ease, background .25s ease !important;}
+  [data-btn] svg{transition:transform .28s cubic-bezier(.22,.68,.24,1);}
+  [data-btn]:hover{transform:translateY(-2px);}
+  [data-btn]:hover svg{transform:translateX(3px);}
+  /* Dock theming — contrasts with the page: light bar in dark mode, dark bar in light mode */
+  #dock-nav{background:rgba(244,242,236,0.92) !important;}
+  #dock-pill{background:rgba(20,18,14,0.1) !important;}
+  #dock-nav a[data-dock]{color:#6A6458 !important;}
+  #dock-nav a[data-dock][data-active="1"]{color:#1A1814 !important;}
+  [data-theme="light"] #dock-nav{background:rgba(18,16,12,0.94) !important;}
+  [data-theme="light"] #dock-pill{background:rgba(244,242,236,0.16) !important;}
+  [data-theme="light"] #dock-nav a[data-dock]{color:#9A9384 !important;}
+  [data-theme="light"] #dock-nav a[data-dock][data-active="1"]{color:#F4F2EC !important;}
+  @media (max-width:980px){
+    [data-layout]{grid-template-columns:1fr !important; gap:0 !important; padding:0 22px !important;}
+    [data-side]{position:static !important; height:auto !important; padding:64px 0 36px !important; border-bottom:1px solid rgba(255,255,255,0.09);}
+    [data-side-inner]{display:block !important; min-height:auto !important; max-width:620px !important;}
+    [data-side-inner]>div:last-child{margin-top:0 !important; padding-top:36px !important;}
+    [data-grid3]{grid-template-columns:1fr 1fr !important;}
+    [data-cardgrid]{grid-template-columns:1fr !important;}
+    [data-2col]{grid-template-columns:1fr !important;}
+  }
+  @media (max-width:600px){
+    [data-layout]{padding:0 16px !important;}
+    [data-side]{padding-top:60px !important;}
+    [data-grid3]{grid-template-columns:1fr !important;}
+    [data-worktitle]{flex-direction:column !important; align-items:flex-start !important; gap:3px !important;}
+    [data-worktitle] span:last-child{text-align:left !important;}
+    #dock-nav{bottom:18px !important; gap:2px !important; padding:5px !important;}
+    #dock-nav a{padding:9px 13px !important; font-size:0.8rem !important;}
+    #contact a span:last-child, #contact div span:last-child{font-size:0.95rem !important; word-break:break-word;}
+    [data-toprightcta]{padding:8px 13px !important; font-size:0.78rem !important;}
+    button[aria-label="Toggle dark / light mode"]{width:38px !important; height:38px !important; right:16px !important; bottom:18px !important;}
+  }
+</style>
+</helmet>
+
+<div id="root" data-theme="dark" style="--bg:#09090A; --line:rgba(255,255,255,0.09); --line2:rgba(255,255,255,0.06); --text:#EAEAEA; --muted:#8C8C92; --faint:#5A5A62; --green:#67C28C; --chip:rgba(255,255,255,0.045); --panel:#15151A; --inv-bg:#F4F4F2; --inv-text:#0c0c0d; --dock-bg:rgba(18,18,20,0.82); --grid-line:rgba(255,255,255,0.05); --card-glass:rgba(20,21,22,0.86); --dock-surface:rgba(244,242,236,0.92); --dock-text:#1A1814; --dock-muted:#6A6458; --dock-pill:rgba(20,18,14,0.1); background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; min-height:100vh; position:relative;">
+
+  <!-- grid background: crisp at bottom, fades toward top -->
+  <div aria-hidden="true" style="position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size:64px 64px; -webkit-mask-image:linear-gradient(to top, #000 0%, rgba(0,0,0,0.65) 32%, rgba(0,0,0,0) 72%); mask-image:linear-gradient(to top, #000 0%, rgba(0,0,0,0.65) 32%, rgba(0,0,0,0) 72%);"></div>
+
+  <!-- theme toggle -->
+  <button onClick="{{ toggleTheme }}" aria-label="Toggle dark / light mode" style="position:fixed; bottom:24px; right:24px; z-index:80; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--dock-bg); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); color:var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 40px rgba(0,0,0,0.4); transition:border-color .2s ease, background .4s ease, color .4s ease;" style-hover="border-color:rgba(140,140,146,0.55)">
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path></svg>
+    </sc-if>
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"></path></svg>
+    </sc-if>
+  </button>
+
+  <div data-layout="" style="position:relative; z-index:1; display:grid; grid-template-columns:340px 1fr; gap:64px; max-width:1220px; margin:0 auto; padding:0 26px;">
+
+    <!-- LEFT STICKY SIDEBAR -->
+    <aside data-side="" style="position:sticky; top:0; align-self:start; height:100vh; padding:30px 0;">
+      <div data-side-inner="" style="display:flex; flex-direction:column; height:100%; min-height:560px;">
+        <div>
+          <div style="display:grid; grid-template-columns:auto 1fr; gap:9px 20px; font-size:0.82rem;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.02em; color:var(--faint);">Timezone</span><span style="color:var(--muted);"><span id="local-clock" style="color:var(--text);">--:--</span> · GMT+7 · Jakarta</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.02em; color:var(--faint);">Location</span><span style="color:var(--muted);">Bandung, Indonesia</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.02em; color:var(--faint);">Experience</span><span style="color:var(--muted);">8+ years</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.02em; color:var(--faint);">Languages</span><span style="color:var(--muted);">English, Bahasa Indonesia</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.02em; color:var(--faint);">Focus</span><span style="color:var(--muted);">Product, UX &amp; Strategy</span>
+          </div>
+        </div>
+
+        <div style="margin-top:auto; padding-top:48px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:22px;">
+            <div style="width:58px; height:58px; border-radius:50%; flex:none; overflow:hidden; border:1px solid var(--line); background:var(--chip);">
+              <img src="uploads/avatar.jpeg" alt="Syamsul Ma'arief" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </div>
+          </div>
+          <h1 style="font-size:clamp(1.5rem,2vw,1.95rem); font-weight:500; line-height:1.18; letter-spacing:-0.02em; margin:0 0 24px; color:var(--text);">Syamsul is a product designer who turns a complex, and messy problems into experiences that work for <span style="color: var(--muted);">real people.</span></h1>
+          <a data-btn="" href="mailto:maarief.syamsul12@gmail.com" style="display:inline-flex; align-items:center; gap:9px; background:var(--inv-bg); color:var(--inv-text); padding:11px 20px; border-radius:100px; font-size:0.86rem; font-weight:500; transition:opacity .25s ease;" style-hover="opacity:0.88">Work with me <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg></a>
+
+          <div style="margin-top:40px;">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.06em; color:var(--faint); margin-bottom:18px;">Trusted across fintech, agritech &amp; govtech for 8+ years</div>
+            <div class="marquee-mask" style="overflow:hidden;">
+<div class="marquee-track" style="gap:42px; align-items:center;">
+                <span style="flex:none; width:125px; height:22px; background-color:var(--faint); -webkit-mask:url(uploads/logo-ina-h.png) center/contain no-repeat; mask:url(uploads/logo-ina-h.png) center/contain no-repeat;"></span>
+                <span style="flex:none; width:96px; height:22px; background-color:var(--faint); -webkit-mask:url(uploads/logo-alemhealth.png) center/contain no-repeat; mask:url(uploads/logo-alemhealth.png) center/contain no-repeat;"></span>
+                <span style="flex:none; width:47px; height:22px; background-color:var(--faint); -webkit-mask:url(uploads/logo-fazz-w.png) center/contain no-repeat; mask:url(uploads/logo-fazz-w.png) center/contain no-repeat;"></span>
+                <span style="flex:none; width:97px; height:22px; background-color:var(--faint); -webkit-mask:url(uploads/logo-avana.png) center/contain no-repeat; mask:url(uploads/logo-avana.png) center/contain no-repeat;"></span>
+                <span style="flex:none; width:79px; height:22px; background-color:var(--faint); -webkit-mask:url(uploads/logo-bsi.png) center/contain no-repeat; mask:url(uploads/logo-bsi.png) center/contain no-repeat;"></span>
+                <span style="flex:none; width:125px; height:22px; background-color:var(--faint); -webkit-mask:url(uploads/logo-ina-h.png) center/contain no-repeat; mask:url(uploads/logo-ina-h.png) center/contain no-repeat;"></span>
+                <span style="flex:none; width:96px; height:22px; background-color:var(--faint); -webkit-mask:url(uploads/logo-alemhealth.png) center/contain no-repeat; mask:url(uploads/logo-alemhealth.png) center/contain no-repeat;"></span>
+                <span style="flex:none; width:47px; height:22px; background-color:var(--faint); -webkit-mask:url(uploads/logo-fazz-w.png) center/contain no-repeat; mask:url(uploads/logo-fazz-w.png) center/contain no-repeat;"></span>
+                <span style="flex:none; width:97px; height:22px; background-color:var(--faint); -webkit-mask:url(uploads/logo-avana.png) center/contain no-repeat; mask:url(uploads/logo-avana.png) center/contain no-repeat;"></span>
+                <span style="flex:none; width:79px; height:22px; background-color:var(--faint); -webkit-mask:url(uploads/logo-bsi.png) center/contain no-repeat; mask:url(uploads/logo-bsi.png) center/contain no-repeat;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLL COLUMN -->
+    <main style="padding:30px 0 120px; min-width:0;">
+
+      <!-- SELECT WORKS -->
+      <section id="work" style="padding-top:8px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:24px;">
+          <h2 style="font-size:1.05rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Select works</h2>
+          <span style="display:inline-flex; color:var(--faint);"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M7 7l10 10"></path><path d="M17 8l0 9l-9 0"></path></svg></span>
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--faint); margin-left:2px;">03</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:34px;">
+          <!-- 01 eFishery -->
+          <a href="case-study.html" style="display:block;">
+            <div style="position:relative; aspect-ratio:16/10; border-radius:14px; overflow:hidden; border:1px solid var(--line);">
+              <img src="uploads/efarm-cover.png" alt="Dibalik Gudang — eFishery warehouse inventory dashboard" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;">
+            </div>
+            <div style="margin-top:16px;">
+              <div>
+                <div data-worktitle="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;">
+                  <span style="font-size:1rem; font-weight:500; flex:1; min-width:0;">Designing Efficiency: Transforming Internal Tools for eFishery's Logistics</span>
+                  <span style="font-size:0.85rem; color:var(--muted); text-align:right; white-space:nowrap;">Product Design &amp; Strategy</span>
+                </div>
+                <p style="font-size:0.86rem; color:var(--faint); margin:7px 0 0; max-width:64ch; line-height:1.55;">Turned manual logistics processes into streamlined digital workflows, redesigning the supply chain systems for efficiency and reduced inventory errors ~40%, shipment costs ~25%, and improved delivery speed +30%.</p>
+                <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; margin-top:18px; background:var(--inv-bg); color:var(--inv-text); padding:10px 20px; border-radius:100px; font-size:0.85rem; font-weight:500; transition:opacity .25s ease;" style-hover="opacity:0.85">Read case study <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg></span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 02 Potensiku -->
+          <a href="https://potensiku.id/" target="_blank" rel="noopener" style="display:block;">
+            <div style="width:100%; aspect-ratio:16/10; border:1px solid var(--line); border-radius:14px; overflow:hidden;"><img src="uploads/potensiku-cover.png" alt="Potensiku — AI personality assessment app screens" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;"></div>
+            <div style="margin-top:16px;">
+              <div>
+                <div data-worktitle="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;">
+                  <span style="font-size:1rem; font-weight:500; flex:1; min-width:0;">Potensiku: AI-powered Personality &amp; Talent Assessment</span>
+                  <span style="font-size:0.85rem; color:var(--muted); text-align:right; white-space:nowrap;">Product Design</span>
+                </div>
+                <p style="font-size:0.86rem; color:var(--faint); margin:7px 0 0; max-width:64ch; line-height:1.55;">Co-initiated and led design of an assessment for Indonesian students, built on MBTI, RIASEC &amp; multiple intelligences. 500k+ downloads, 4.8★.</p>
+                <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; margin-top:18px; background:var(--inv-bg); color:var(--inv-text); padding:10px 20px; border-radius:100px; font-size:0.85rem; font-weight:500; transition:opacity .25s ease;" style-hover="opacity:0.85">Visit site <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 03 AlemHealth -->
+          <a href="https://www.alemhealth.com/" target="_blank" rel="noopener" style="display:block;">
+            <div style="width:100%; aspect-ratio:16/10; border:1px solid var(--line); border-radius:14px; overflow:hidden;"><img src="uploads/alemhealth-cover.png" alt="AlemHealth — patient radiology dashboard, web and mobile" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;"></div>
+            <div style="margin-top:16px;">
+              <div>
+                <div data-worktitle="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;">
+                  <span style="font-size:1rem; font-weight:500; flex:1; min-width:0;">AlemHealth: AI-assisted Radiology Workflows</span>
+                  <span style="font-size:0.85rem; color:var(--muted); text-align:right; white-space:nowrap;">Product Design &amp; Research</span>
+                </div>
+                <p style="font-size:0.86rem; color:var(--faint); margin:7px 0 0; max-width:64ch; line-height:1.55;">Designed AI-assisted reporting, onboarding &amp; device integrations for radiologists, accessible and automation-supported, validated through user research.</p>
+                <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; margin-top:18px; background:var(--inv-bg); color:var(--inv-text); padding:10px 20px; border-radius:100px; font-size:0.85rem; font-weight:500; transition:opacity .25s ease;" style-hover="opacity:0.85">Visit site <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- WHAT THEY SAY -->
+      <section id="testimonials" style="margin-top:90px; padding-top:36px; border-top:1px solid var(--line);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <h2 style="font-size:1.05rem; font-weight:600; margin:0;">What they say</h2>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--faint);">{{ tIndexLabel }}</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button aria-label="Previous" onClick="{{ tPrev }}" style="width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--chip); color:var(--text); cursor:pointer; font-size:0.95rem; display:flex; align-items:center; justify-content:center; transition:border-color .2s ease;" style-hover="border-color:rgba(255,255,255,0.3)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M5 12l14 0"></path><path d="M5 12l6 6"></path><path d="M5 12l6 -6"></path></svg></button>
+            <button aria-label="Next" onClick="{{ tNext }}" style="width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--chip); color:var(--text); cursor:pointer; font-size:0.95rem; display:flex; align-items:center; justify-content:center; transition:border-color .2s ease;" style-hover="border-color:rgba(255,255,255,0.3)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg></button>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--line); border-radius:16px; padding:clamp(26px,3.5vw,40px); background:var(--panel); min-height:300px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:22px;">
+            <div style="width:52px; height:52px; border-radius:50%; flex:none; overflow:hidden; background:{{ tAvatarBg }}; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:0.95rem; font-weight:500; color:var(--text);">{{ tAvatar }}</div>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <span style="font-size:1.02rem; font-weight:600;">{{ tName }}</span>
+                <span style="font-size:0.74rem; color:var(--faint);">· 1st</span>
+              </div>
+              <div style="font-size:0.85rem; color:var(--muted); margin-top:2px; line-height:1.35;">{{ tTitle }}</div>
+            </div>
+          </div>
+          <p style="font-size:clamp(1.02rem,1.4vw,1.18rem); font-weight:400; line-height:1.6; letter-spacing:-0.005em; margin:0 0 20px; color:var(--text); white-space:pre-line;">{{ tQuote }}</p>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--faint); padding-top:18px; border-top:1px solid var(--line2);">{{ tMeta }}</div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:18px;">
+          <sc-for list="{{ tDots }}" as="dot" hint-placeholder-count="3">
+            <button aria-label="Go to testimonial" onClick="{{ dot.go }}" style="height:6px; border:none; border-radius:100px; cursor:pointer; padding:0; transition:all .25s ease; width:{{ dot.w }}; background:{{ dot.bg }};"></button>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" style="margin-top:90px; padding-top:36px; border-top:1px solid var(--line);">
+        <h2 style="font-family:'IBM Plex Mono',monospace; font-size:0.74rem; font-weight:500; letter-spacing:0.12em; color:var(--muted); margin:0 0 30px;">CONTACT</h2>
+
+        <div>
+          <a href="mailto:maarief.syamsul12@gmail.com" style="display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 0; border-top:1px solid var(--line2);">
+            <span style="font-size:1.08rem; color:var(--text);">Email</span>
+            <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); color:var(--text); padding:10px 20px; border-radius:100px; font-size:0.9rem; font-weight:500; transition:border-color .2s ease;" style-hover="border-color:rgba(140,140,146,0.6)">Work with me <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg></span>
+          </a>
+          <a href="https://wa.me/6282120132205" target="_blank" rel="noopener" style="display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding:19px 0; border-top:1px solid var(--line2); transition:opacity .2s ease;" style-hover="opacity:0.7">
+            <span style="font-size:1.08rem; color:var(--text);">WhatsApp</span>
+            <span style="font-size:1.08rem; color:var(--muted); text-align:right;">+62 821 2013 2205</span>
+          </a>
+          <a href="https://linkedin.com/in/syamsularyy/" target="_blank" rel="noopener" style="display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding:19px 0; border-top:1px solid var(--line2); transition:opacity .2s ease;" style-hover="opacity:0.7">
+            <span style="font-size:1.08rem; color:var(--text);">LinkedIn</span>
+            <span style="font-size:1.08rem; color:var(--muted); text-align:right;">/syamsularyy</span>
+          </a>
+          <a href="uploads/cv.pdf" download="Syamsul Maarief CV.pdf" style="display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 0; border-top:1px solid var(--line2); border-bottom:1px solid var(--line2);">
+            <span style="font-size:1.08rem; color:var(--text);">Resume</span>
+            <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); color:var(--text); padding:10px 20px; border-radius:100px; font-size:0.9rem; font-weight:500; transition:border-color .2s ease;" style-hover="border-color:rgba(140,140,146,0.6)">Download PDF <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"></path><path d="M7 11l5 5l5 -5"></path><path d="M12 4l0 12"></path></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer style="margin-top:90px; padding-top:32px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:24px 40px; align-items:flex-start; font-size:0.82rem; color:var(--muted);">
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <span style="color:var(--faint);">Follow</span>
+          <div style="display:flex; gap:16px;">
+            <a href="https://linkedin.com/in/syamsularyy/" target="_blank" rel="noopener" style="color:var(--muted);" style-hover="color:var(--text)"><span style="display:inline-flex; align-items:center; gap:5px;">LinkedIn <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span></a>
+            <a href="mailto:maarief.syamsul12@gmail.com" style="color:var(--muted);" style-hover="color:var(--text)"><span style="display:inline-flex; align-items:center; gap:5px;">Email <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span></a>
+          </div>
+        </div>
+        <div style="margin-left:auto; text-align:right; color:var(--faint);">
+          <div>© 2026 Syamsul Ma'arief</div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav id="dock-nav" style="position:fixed; bottom:22px; left:50%; transform:translateX(-50%); z-index:80; display:flex; gap:5px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid var(--line); border-radius:100px; padding:7px; box-shadow:0 10px 40px rgba(0,0,0,0.5);">
+    <div id="dock-pill" style="position:absolute; top:7px; bottom:7px; left:7px; width:0; border-radius:100px; z-index:0; transition:left .38s cubic-bezier(.22,.68,.24,1), width .38s cubic-bezier(.22,.68,.24,1); pointer-events:none;"></div>
+    <a href="#top" data-dock="#top" data-active="1" style="position:relative; z-index:1; padding:11px 22px; border-radius:100px; font-size:0.92rem; transition:color .3s ease;">Home</a>
+    <a href="#work" data-dock="#work" style="position:relative; z-index:1; padding:11px 22px; border-radius:100px; font-size:0.92rem; transition:color .3s ease;">Work</a>
+    <a href="#contact" data-dock="#contact" style="position:relative; z-index:1; padding:11px 22px; border-radius:100px; font-size:0.92rem; transition:color .3s ease;">Contact</a>
+  </nav>
+
+  <span id="top" style="position:absolute; top:0;"></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1220,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { tIdx: 0, theme: 'dark' };
+
+  THEMES = {
+    dark: {
+      '--bg': '#09090A', '--line': 'rgba(255,255,255,0.09)', '--line2': 'rgba(255,255,255,0.06)',
+      '--text': '#EAEAEA', '--muted': '#8C8C92', '--faint': '#5A5A62', '--green': '#67C28C',
+      '--chip': 'rgba(255,255,255,0.045)', '--panel': '#15151A', '--inv-bg': '#F4F4F2', '--inv-text': '#0c0c0d',
+      '--dock-bg': 'rgba(18,18,20,0.82)', '--grid-line': 'rgba(255,255,255,0.05)', '--card-glass': 'rgba(20,21,22,0.86)',
+      '--dock-surface': 'rgba(244,242,236,0.92)', '--dock-text': '#1A1814', '--dock-muted': '#6A6458', '--dock-pill': 'rgba(20,18,14,0.1)',
+    },
+    light: {
+      '--bg': '#F4F2EC', '--line': 'rgba(20,18,14,0.12)', '--line2': 'rgba(20,18,14,0.08)',
+      '--text': '#1A1814', '--muted': '#6A6458', '--faint': '#9A9384', '--green': '#3F9A66',
+      '--chip': 'rgba(20,18,14,0.035)', '--panel': '#ECE8DE', '--inv-bg': '#1A1814', '--inv-text': '#F4F2EC',
+      '--dock-bg': 'rgba(248,246,240,0.82)', '--grid-line': 'rgba(20,18,14,0.06)', '--card-glass': 'rgba(255,255,255,0.78)',
+      '--dock-surface': 'rgba(18,16,12,0.92)', '--dock-text': '#F4F2EC', '--dock-muted': '#9A9384', '--dock-pill': 'rgba(244,242,236,0.14)',
+    },
+  };
+
+  applyTheme(name) {
+    const root = document.getElementById('root');
+    if (!root) return;
+    const vars = this.THEMES[name] || this.THEMES.dark;
+    for (const k in vars) root.style.setProperty(k, vars[k]);
+    root.setAttribute('data-theme', name);
+    try { localStorage.setItem('pf-theme', name); } catch (e) {}
+  }
+
+  componentDidMount() {
+    // restore saved theme
+    let saved = 'dark';
+    try { saved = localStorage.getItem('pf-theme') || 'dark'; } catch (e) {}
+    this.applyTheme(saved);
+    if (saved !== this.state.theme) this.setState({ theme: saved });
+
+    // Live local clock (Jakarta / GMT+7), HH:MM
+    const tickClock = () => {
+      const el = document.getElementById('local-clock');
+      if (!el) return;
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jakarta',
+      }).format(now);
+      el.textContent = parts;
+    };
+    tickClock();
+    this._clock = setInterval(tickClock, 1000);
+
+    // The runtime restarts CSS animations every frame, so drive the marquee
+    // imperatively. transform isn't in the track's template inline style, so
+    // React re-renders won't clobber it.
+    const speed = 54; // px/sec
+    let offset = 0, last = null;
+    const step = (ts) => {
+      const track = document.querySelector('.marquee-track');
+      if (track) {
+        if (last == null) last = ts;
+        offset += speed * (ts - last) / 1000;
+        last = ts;
+        const half = track.scrollWidth / 2;
+        if (half > 0 && offset >= half) offset -= half;
+        track.style.transform = 'translateX(' + (-offset).toFixed(2) + 'px)';
+      } else {
+        last = ts;
+      }
+      this._raf = requestAnimationFrame(step);
+    };
+    this._raf = requestAnimationFrame(step);
+
+    // --- Dock nav: sliding pill + scroll spy (state-free, survives re-renders) ---
+    const order = ['#top', '#work', '#contact'];
+    let activeKey = null;
+
+    const movePill = (key) => {
+      const nav = document.getElementById('dock-nav');
+      const pill = document.getElementById('dock-pill');
+      if (!nav || !pill) return;
+      const link = nav.querySelector('[data-dock="' + key + '"]');
+      if (!link) return;
+      pill.style.left = link.offsetLeft + 'px';
+      pill.style.width = link.offsetWidth + 'px';
+      this._dockActiveKey = key;
+      nav.querySelectorAll('[data-dock]').forEach((a) => {
+        if (a.getAttribute('data-dock') === key) a.setAttribute('data-active', '1');
+        else a.removeAttribute('data-active');
+      });
+    };
+
+    const scrollTop = () => window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+
+    let lockKey = null; // while set, spy is pinned to the clicked target
+
+    const computeActive = () => {
+      // If a click locked us to a target, hold there until the scroll settles
+      // on it — this stops the pill bouncing through intermediate sections.
+      if (lockKey) {
+        const el = document.querySelector(lockKey);
+        if (el) {
+          const top = el.getBoundingClientRect().top;
+          const settled = lockKey === order[0]
+            ? scrollTop() < 120
+            : Math.abs(top - 30) < 60;
+          if (settled) { lockKey = null; }
+          else { if (lockKey !== activeKey) { activeKey = lockKey; movePill(lockKey); } return; }
+        } else { lockKey = null; }
+      }
+      const line = (window.innerHeight || 800) * 0.32;
+      let key = order[0];
+      for (const sel of order) {
+        const el = document.querySelector(sel);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= line) key = sel;
+      }
+      // near the top of the page, always show Home
+      if (scrollTop() < 120) key = order[0];
+      // near the very bottom, force the last item
+      const doc = document.documentElement;
+      const nearBottom = (window.innerHeight + scrollTop()) >= (doc.scrollHeight - 4);
+      if (nearBottom) key = order[order.length - 1];
+      if (key !== activeKey) { activeKey = key; movePill(key); }
+    };
+
+    this._dockScroll = () => {
+      if (this._dockTick) return;
+      this._dockTick = requestAnimationFrame(() => { this._dockTick = 0; computeActive(); });
+    };
+    window.addEventListener('scroll', this._dockScroll, { passive: true, capture: true });
+    document.addEventListener('scroll', this._dockScroll, { passive: true, capture: true });
+    this._dockResize = () => { activeKey = null; computeActive(); };
+    window.addEventListener('resize', this._dockResize);
+
+    // immediate feedback on click, before smooth-scroll settles
+    this._dockClick = (e) => {
+      const a = e.target.closest && e.target.closest('[data-dock]');
+      if (!a) return;
+      const key = a.getAttribute('data-dock');
+      lockKey = key;          // pin the spy to this target during smooth-scroll
+      activeKey = key;
+      movePill(key);
+      // safety: release the lock if the scroll never quite "settles"
+      if (this._lockTimer) clearTimeout(this._lockTimer);
+      this._lockTimer = setTimeout(() => { lockKey = null; computeActive(); }, 1100);
+    };
+    const navEl = document.getElementById('dock-nav');
+    if (navEl) navEl.addEventListener('click', this._dockClick);
+
+    // initial placement (wait a frame for layout/fonts)
+    requestAnimationFrame(computeActive);
+    this._dockInit = setTimeout(computeActive, 300);
+  }
+
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._clock) clearInterval(this._clock);
+    if (this._dockInit) clearTimeout(this._dockInit);
+    if (this._lockTimer) clearTimeout(this._lockTimer);
+    window.removeEventListener('scroll', this._dockScroll, { capture: true });
+    document.removeEventListener('scroll', this._dockScroll, { capture: true });
+    window.removeEventListener('resize', this._dockResize);
+    const navEl = document.getElementById('dock-nav');
+    if (navEl && this._dockClick) navEl.removeEventListener('click', this._dockClick);
+  }
+
+  renderVals() {
+    const items = [
+      {
+        name: 'Risti U',
+        initials: 'RU',
+        photo: 'uploads/risti.png',
+        bg: 'linear-gradient(140deg,#3a2f4a,#1a1622)',
+        title: 'Design Manager · Ex-Traveloka, Warung Pintar, eFishery',
+        meta: 'Jan 30, 2025 · Managed Syamsul directly',
+        quote: 'During the early stages of re-establishing the design and research team, Syams was highly attentive and proactive in building the foundation of the design system.\nHis notable strength lies in his engineering technical knowledge. With a fast, iterative approach and a commitment to seeking feedback, he drove continuous improvement effectively.\n\nAll the best in your future endeavors!',
+      },
+      {
+        name: 'Bimo Vinandityo',
+        initials: 'BV',
+        photo: 'uploads/bimo.png',
+        bg: 'linear-gradient(140deg,#1f3a2e,#101e18)',
+        title: 'Design Lead · Ex-Traveloka, Bukalapak, eFishery',
+        meta: 'Feb 4, 2025 · Managed Syamsul directly',
+        quote: "Syams is an exceptional designer with strong systems thinking and outstanding communication skills, making him a valuable asset to any team. He consistently delivers high-quality design work, always focused on addressing user needs. His extensive contextual knowledge and remarkable adaptability allow him to seamlessly navigate new environments and collaborate effectively with diverse stakeholders. If you're looking for a designer who excels not only in creating solutions but also in fostering collaboration, look no further than Syams!",
+      },
+      {
+        name: 'Yasir Mukhtar',
+        initials: 'YM',
+        photo: 'uploads/yasir.png',
+        bg: 'linear-gradient(140deg,#3a341c,#1d190c)',
+        title: 'Head of UX at GovTech Indonesia',
+        meta: 'Oct 1, 2019 · Managed Syamsul directly',
+        quote: 'I can confidently say that Syamsul is a very gifted designer. We have been working together for almost 2 years in the design team. He was the youngest team member, but his contribution to the team and to the company was so significant. He has a strong aesthetic sense and he is able to learn super fast. One thing I love the most about Syamsul is his ability to provide design solutions that solve the problem yet are visually pleasing. I am so lucky to have Syamsul in my team. Syamsul earns my highest recommendation.',
+      },
+      {
+        name: 'Mohammad Iqbal',
+        initials: 'MI',
+        photo: 'uploads/mohammad.png',
+        bg: 'linear-gradient(140deg,#1c2c44,#0b1320)',
+        title: 'Director of Strategy at Fazz Financial Group',
+        meta: 'Feb 5, 2020 · Managed Syamsul directly',
+        quote: "Syamsul is one of our very first UI designers when we were building our first iteration of our POS app, Sellfazz (now POST). Syamsul is reliable and a great contributor to our team. He consistently presented well-developed designs and was able to work really well with our product and engineering team as he also possesses a good understanding in front-end development. Syamsul is also a wonderful person to work with. I give Syamsul my highest recommendation.",
+      },
+      {
+        name: 'Reni Meilani',
+        initials: 'RM',
+        photo: 'uploads/reni.png',
+        bg: 'linear-gradient(140deg,#3a2f4a,#1a1622)',
+        title: 'Senior Product Manager at Mekari',
+        meta: 'Worked with Syamsul',
+        quote: "Working with Syamsul was one of the most pleasant experiences I had during my tenure at eFishery. Syamsul is a talented designer who is passionate about what he does. He's a great collaborator and curious about crafting solutions for a better farmer experience. I recommend him to any team out there that is looking for a solid designer with rich knowledge in a wide range of contexts. I hope our paths cross again in the future.",
+      },
+    ];
+    const n = items.length;
+    const i = ((this.state.tIdx % n) + n) % n;
+    const cur = items[i];
+    const pad2 = (x) => (x < 10 ? '0' + x : '' + x);
+    return {
+      isDark: this.state.theme === 'dark',
+      isLight: this.state.theme === 'light',
+      toggleTheme: () => {
+        const next = this.state.theme === 'dark' ? 'light' : 'dark';
+        this.applyTheme(next);
+        this.setState({ theme: next });
+      },
+      tName: cur.name,
+      tInitials: cur.initials,
+      tAvatar: cur.photo
+        ? React.createElement('img', { src: cur.photo, alt: cur.name, style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' } })
+        : cur.initials,
+      tAvatarBg: cur.bg,
+      tTitle: cur.title,
+      tMeta: cur.meta,
+      tQuote: cur.quote,
+      tIndexLabel: pad2(i + 1) + ' / ' + pad2(n),
+      tPrev: () => this.setState((s) => ({ tIdx: s.tIdx - 1 })),
+      tNext: () => this.setState((s) => ({ tIdx: s.tIdx + 1 })),
+      tDots: items.map((_, k) => ({
+        w: k === i ? '22px' : '6px',
+        bg: k === i ? 'var(--text)' : 'var(--line)',
+        go: () => this.setState({ tIdx: k }),
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>
