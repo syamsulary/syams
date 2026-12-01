@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About · Syamsul Ma'arief</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;}
+  body{margin:0;background:#FFFFFF;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:#EAEAEA;color:#09090A;}
+  [data-btn]{transition:transform .28s cubic-bezier(.22,.68,.24,1), opacity .25s ease, border-color .25s ease, background .25s ease !important;}
+  [data-btn]:hover{transform:translateY(-2px);}
+  [data-side],main{min-width:0;}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} [data-btn]{transition:none !important;}}
+  @media (max-width:980px){
+    [data-layout]{grid-template-columns:minmax(0,1fr) !important; gap:0 !important; padding:0 22px !important;}
+    [data-side]{position:static !important; height:auto !important; padding:64px 0 32px !important; border-bottom:1px solid var(--line);}
+    [data-side-inner]{display:block !important; min-height:auto !important; max-width:620px !important;}
+    [data-side-inner]>div:last-child{display:none !important;}
+    #bio{border-top:none !important; padding-top:20px !important;}
+  }
+  @media (max-width:700px){
+    [data-row]{grid-template-columns:minmax(0,1fr) !important; gap:14px !important;}
+    [data-bio]{grid-template-columns:minmax(0,1fr) !important;}
+    [data-bio] img{order:-1; max-width:120px !important;}
+    [data-skills]{grid-template-columns:minmax(0,1fr) !important; gap:20px !important;}
+    [data-skills]>div{padding:0 !important; border-left:0 !important;}
+    [data-row]>h2{border-right:0; padding-right:0; padding-bottom:0;}
+    [data-row]>div{padding-left:0; padding-top:14px;}
+  }
+  @media (max-width:600px){
+    [data-layout]{padding:0 16px !important;}
+    [data-theme-toggle]{right:16px !important; bottom:18px !important;}
+  }
+  /* Ruled frame (same system as the homepage): rails on the container, a centre rail,
+     and full-width rules between sections. Every line sits on a content boundary. */
+  [data-sec]{padding:56px 40px; border-top:1px solid var(--line); margin:0 !important;}
+  main>section[data-sec]:first-of-type{border-top:0;}
+  [data-sec-h]{position:relative;}
+  [data-sec-h]::before{content:""; position:absolute; left:-41px; top:50%; width:3px; height:16px; transform:translateY(-50%); background:var(--tick, var(--text));}
+  [data-row]{padding:0 40px !important; gap:0 !important;}
+  [data-row]>*{padding-block:40px;}
+  [data-row]>h2{margin:0 !important; padding-right:24px; border-right:1px solid var(--line);}
+  [data-row]>h2::before{top:calc(40px + 0.6em); transform:translateY(-50%);}
+  [data-row]>div{padding-left:28px;}
+  [data-skills]{gap:0 !important;}
+  [data-skills]>div{padding:0 20px;}
+  [data-skills]>div:first-child{padding-left:0;}
+  [data-skills]>div+div{border-left:1px solid var(--line);}
+  @media (max-width:980px){
+    [data-frame]{margin:0 12px !important; background:none !important; padding:0 !important;}
+    [data-side]{padding:56px 20px 32px !important;}
+    [data-sec]{padding:36px 20px;}
+    [data-sec-h]::before{left:-21px;}
+    [data-row]{padding:0 20px !important;}
+  }
+  @media (max-width:700px){
+    [data-row]>h2{border-right:0 !important; padding-right:0 !important; padding-bottom:0 !important;}
+    [data-row]>div{padding-left:0 !important; padding-top:14px !important;}
+    [data-skills]>div{padding:0 !important; border-left:0 !important;}
+  }
+  #contact a{flex-wrap:wrap; row-gap:4px;}
+  @media (max-width:700px){ [data-skills]{gap:20px 0 !important;} }
+  /* Reveal footer: the page sits on an opaque layer above a fixed footer. */
+  [data-frame]{background-color:var(--bg) !important; box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax);}
+  [data-foot-spacer]{height:var(--foot-h);}
+  :root{--foot-h:520px;}
+  [data-reveal-foot]{position:fixed; left:0; right:0; bottom:0; z-index:0; height:var(--foot-h); background:var(--foot-bg); color:var(--foot-text);}
+  .foot-inner{max-width:1220px; height:100%; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr auto; border-left:1px solid var(--foot-line); border-right:1px solid var(--foot-line);}
+  .foot-left{display:flex; flex-direction:column; border-right:1px solid var(--foot-line); min-width:0;}
+  .foot-canvas{flex:1; min-height:80px; background-image:radial-gradient(var(--foot-dot) 1px, transparent 1.3px); background-size:20px 20px; border-bottom:1px solid var(--foot-line);}
+  .foot-lead{margin:0; padding:20px 28px; font-size:1.02rem; border-bottom:1px solid var(--foot-line);}
+  .foot-row{display:grid; grid-template-columns:150px minmax(0,1fr); border-bottom:1px solid var(--foot-line); transition:background .2s ease;}
+  .foot-row:hover{background:var(--foot-hover);}
+  .foot-row>span{padding:18px 28px;}
+  .foot-k{color:var(--foot-text); border-right:1px solid var(--foot-line);}
+  .foot-v{color:var(--foot-muted); display:flex; align-items:center; gap:8px; min-width:0; overflow-wrap:break-word;}
+  .foot-right{display:flex; flex-direction:column; min-width:0;}
+  .foot-name{padding:44px 36px 36px; border-bottom:1px solid var(--foot-line);}
+  .foot-title{margin:0; font-size:clamp(2.2rem,3.6vw,3.4rem); font-weight:600; letter-spacing:-0.03em; line-height:1.02;}
+  .foot-sub{margin:12px 0 0; color:var(--foot-muted); font-size:0.95rem;}
+  .foot-cols{flex:1; display:grid; grid-template-columns:1fr 1fr;}
+  .foot-col{display:flex; flex-direction:column; gap:14px; padding:32px 36px;}
+  .foot-col a{color:var(--foot-text); font-size:1.02rem; width:fit-content;}
+  .foot-col a:hover{text-decoration:underline; text-underline-offset:4px;}
+  .foot-col-end{border-left:1px solid var(--foot-line); flex-direction:column; justify-content:space-between; align-items:flex-start; gap:20px;}
+  .foot-theme{all:unset; box-sizing:border-box; cursor:pointer; width:44px; height:44px; border-radius:50%; border:1px solid var(--foot-line); color:var(--foot-text); display:inline-flex; align-items:center; justify-content:center; transition:border-color .2s ease;}
+  .foot-theme:hover{border-color:var(--foot-muted);}
+  .foot-theme:focus-visible{outline:2px solid var(--foot-text); outline-offset:3px;}
+  .foot-top{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:8px; color:var(--foot-muted); font-size:0.95rem; padding:10px 0;}
+  .foot-top:hover{color:var(--foot-text);}
+  .foot-bar{grid-column:1 / -1; display:flex; justify-content:space-between; gap:16px; padding:16px 28px; border-top:1px solid var(--foot-line); color:var(--foot-muted); font-size:0.82rem;}
+  [data-reveal-foot] a:focus-visible, .foot-top:focus-visible{outline:2px solid var(--foot-text); outline-offset:3px;}
+  /* Small screens or short viewports: a plain footer, because a fixed one would cut its own content */
+  @media (max-width:980px), (max-height:700px){
+    [data-foot-spacer]{display:none;}
+    [data-reveal-foot]{position:relative; height:auto;}
+    [data-frame]{box-shadow:none; clip-path:none;}
+  }
+  @media (max-width:980px){
+    .foot-inner{grid-template-columns:minmax(0,1fr); border:0;}
+    .foot-left{border-right:0;}
+    .foot-canvas{min-height:72px;}
+    .foot-row{grid-template-columns:110px minmax(0,1fr);}
+    .foot-row>span{padding:16px 20px;}
+    .foot-lead{padding:18px 20px;}
+    .foot-name{padding:36px 20px 28px; border-top:0;}
+    .foot-col{padding:24px 20px;}
+    .foot-bar{flex-direction:column; padding:16px 20px;}
+  }
+  @media (max-width:480px){
+    .foot-row{grid-template-columns:minmax(0,1fr);}
+    .foot-k{border-right:0; padding-bottom:2px !important;}
+    .foot-v{padding-top:0 !important;}
+  }
+  /* Sticky sidebar must never hide its own content on short screens */
+  @media (min-width:981px){
+    [data-side]{overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;}
+    [data-side]::-webkit-scrollbar{display:none;}
+    [data-side-inner]{min-height:0 !important;}
+  }
+</style>
+</helmet>
+
+<div id="root" data-theme="light" style="--bg:#FFFFFF; --line:rgba(24,24,27,0.12); --line2:rgba(24,24,27,0.08); --text:#18181B; --muted:#4B4B53; --faint:#6B6B74; --green:#0B7E58; --chip:rgba(24,24,27,0.035); --panel:#F4F4F5; --inv-bg:#18181B; --inv-text:#FFFFFF; --dock-bg:rgba(255,255,255,0.86); --grid-line:rgba(24,24,27,0.06); --c-efishery:#0B7E58; --c-potensiku:#9A6200; --c-alem:#0F779E; --on-accent:#FFFFFF; --foot-bg:#111113; --foot-text:#FAFAFA; --foot-muted:#A1A1AA; --foot-line:rgba(255,255,255,0.12); --foot-dot:rgba(255,255,255,0.14); --foot-hover:rgba(255,255,255,0.05); background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; min-height:100vh; position:relative;">
+
+
+  <div data-layout="" data-frame="" style="position:relative; z-index:1; display:grid; grid-template-columns:340px 1fr; gap:0; max-width:1220px; margin:0 auto; padding:0; border-left:1px solid var(--line); border-right:1px solid var(--line); background:linear-gradient(var(--line),var(--line)) 340px 0 / 1px 100% no-repeat; min-height:100vh;">
+
+    <!-- LEFT STICKY SIDEBAR -->
+    <header data-side="" style="position:sticky; top:0; align-self:start; height:100vh; padding:30px 32px;">
+      <div data-side-inner="" style="display:flex; flex-direction:column; height:100%; min-height:560px;">
+        <div>
+          <a href="index.html" aria-label="Back to home" style="width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:transparent; display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--text); margin-bottom:36px; transition:border-color .2s ease;" style-hover="border-color:var(--muted)">←</a>
+          <div style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); margin-bottom:18px;">About</div>
+          <h1 style="font-size:clamp(2.2rem,3.4vw,3.1rem); font-weight:600; line-height:1.06; letter-spacing:-0.025em; margin:0 0 18px; color:var(--text); text-wrap:balance;">Syamsul Ma'arief</h1>
+          <p style="font-size:1rem; line-height:1.6; color:var(--muted); margin:0; max-width:40ch;">Product designer based in Jakarta, Indonesia.</p>
+          <a data-btn="" href="https://drive.google.com/file/d/1LZfHpbmhwr5f6K6LpSFYZjnFZ4JXe0Xz/view" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; margin-top:22px; border:1px solid var(--line); color:var(--text); padding:10px 20px; border-radius:100px; font-size:0.86rem; font-weight:500; transition:border-color .25s ease;" style-hover="border-color:var(--muted)">View resume <span aria-hidden="true">↗</span><span style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">(opens in a new tab)</span></a>
+        </div>
+
+        <div style="margin-top:auto; padding-top:48px;">
+          <div style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); margin-bottom:12px;">On this page</div>
+          <nav id="toc" aria-label="On this page" style="display:flex; flex-direction:column;">
+            <a href="#bio" data-toc="#bio" style="display:block; padding:7px 0; font-size:0.92rem; color:var(--faint); transition:color .25s ease, font-weight .25s ease;">Bio</a>
+            <a href="#experience" data-toc="#experience" style="display:block; padding:7px 0; font-size:0.92rem; color:var(--faint); transition:color .25s ease, font-weight .25s ease;">Experience</a>
+            <a href="#projects" data-toc="#projects" style="display:block; padding:7px 0; font-size:0.92rem; color:var(--faint); transition:color .25s ease, font-weight .25s ease;">Side projects</a>
+            <a href="#education" data-toc="#education" style="display:block; padding:7px 0; font-size:0.92rem; color:var(--faint); transition:color .25s ease, font-weight .25s ease;">Education</a>
+            <a href="#certifications" data-toc="#certifications" style="display:block; padding:7px 0; font-size:0.92rem; color:var(--faint); transition:color .25s ease, font-weight .25s ease;">Certifications</a>
+            <a href="#skills" data-toc="#skills" style="display:block; padding:7px 0; font-size:0.92rem; color:var(--faint); transition:color .25s ease, font-weight .25s ease;">Skills</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- RIGHT SCROLL COLUMN -->
+    <main style="padding:0; min-width:0;">
+
+      <section id="bio" aria-labelledby="bio-h" data-row="" data-sec="" style="display:grid; grid-template-columns:150px minmax(0,1fr); gap:24px; scroll-margin-top:30px;">
+        <h2 id="bio-h" data-sec-h="" style="font-variant-numeric:tabular-nums; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); font-weight:500; margin:2px 0 0;">Bio</h2>
+        <div style="min-width:0;">
+          <div data-bio="" style="display:grid; grid-template-columns:minmax(0,1fr) 180px; gap:28px; align-items:start;">
+            <div style="display:flex; flex-direction:column; gap:14px; font-size:1.02rem; line-height:1.7; color:var(--muted); max-width:62ch;">
+              <p style="margin:0;">I've been shaped by working across diverse, complex industries: fintech, agritech, and now govtech. I'm always drawn to problems that matter to real people.</p>
+              <p style="margin:0;">I like being a thinking partner who bridges design, data, and business so teams make better decisions.</p>
+            </div>
+            <img src="uploads/avatar.jpeg" alt="Portrait of Syamsul Ma'arief" width="180" height="180" style="width:100%; max-width:180px; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:14px; border:1px solid var(--line); display:block;">
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-h" data-row="" data-sec="" style="display:grid; grid-template-columns:150px minmax(0,1fr); gap:24px; scroll-margin-top:30px;">
+        <h2 id="experience-h" data-sec-h="" style="font-variant-numeric:tabular-nums; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); font-weight:500; margin:2px 0 0;">Experience</h2>
+        <div style="min-width:0;">
+          <article style="padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line2);">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Product Designer</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">Oct 2025 – Present</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">INA Digital (PERURI)<span style="color:var(--muted);"> · Digital Public Services · Jakarta, Indonesia</span></p>
+            <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.92rem; line-height:1.6; display:flex; flex-direction:column; gap:6px; max-width:66ch;">
+              <li>Leading end-to-end design for a national strategic project (under NDA) that affects millions of Indonesian citizens, from discovery through developer handoff.</li>
+              <li>Using AI design agents to build a prototyping workflow that takes complex ideas from brief to a clickable, on-system prototype in about an hour instead of a week, so ministries react to a real product before design time is spent.</li>
+              <li>Acting as a thinking partner to product teams, aligning data relationships, business processes, and user needs from a design perspective.</li>
+              <li>Working directly with researchers and cross-functional teams so designs are grounded in real user behavior and regulatory requirements.</li>
+            </ul>
+          </article>
+          <article style="padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line2);">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Product Designer</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">Apr 2025 – Sep 2025</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">AlemHealth<span style="color:var(--muted);"> · Hospital &amp; Health Care · Singapore</span></p>
+            <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.92rem; line-height:1.6; display:flex; flex-direction:column; gap:6px; max-width:66ch;">
+              <li>Designed and optimized radiologist workflows (onboarding, AI-assisted reporting, device integrations) with accessible, automation-supported solutions validated through user research.</li>
+              <li>Worked with PMs, engineers, and stakeholders to align design with business goals and keep product quality high.</li>
+            </ul>
+          </article>
+          <article style="padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line2);">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Interaction Designer</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">Mar 2021 – Feb 2025</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">eFishery<span style="color:var(--muted);"> · Agriculture, Financial Services, IoT, Supply Chain · Bandung, Indonesia</span></p>
+            <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.92rem; line-height:1.6; display:flex; flex-direction:column; gap:6px; max-width:66ch;">
+              <li>Led end-to-end design of eFarm, a farming platform supporting 5,000+ shrimp farmers in optimizing their cultivation.</li>
+              <li>Improved supply-chain efficiency through warehouse and transport system design: ~40% fewer inventory errors, ~25% lower shipment costs, and +30% faster delivery. <a href="case-study.html" style="color:var(--text); text-decoration:underline; text-underline-offset:3px;">Read the case study</a>.</li>
+              <li>Contributed to the design system by implementing components, maintaining UI consistency, and improving design guidelines.</li>
+            </ul>
+          </article>
+          <article style="padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line2);">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Product Designer</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">Mar 2020 – Mar 2021</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">Avana<span style="color:var(--muted);"> · Social Commerce, SaaS, Retail · Petaling Jaya, Malaysia</span></p>
+            <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.92rem; line-height:1.6; display:flex; flex-direction:column; gap:6px; max-width:66ch;">
+              <li>Built and managed AVANA's design system, improving design team workflows and cross-country collaboration with PMs and engineers.</li>
+              <li>Redesigned payment flows on mobile and web, improving accessibility and driving a ~20% increase in payment completion and ~10–15% higher transaction success rates.</li>
+            </ul>
+          </article>
+          <article style="padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line2);">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Product Designer</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">Dec 2019 – Mar 2020</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">Hubton<span style="color:var(--muted);"> · Creative Agency · Bandung, Indonesia</span></p>
+            <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.92rem; line-height:1.6; display:flex; flex-direction:column; gap:6px; max-width:66ch;">
+              <li>Delivered design projects for 5+ clients (including Telkom Indonesia, Peace Generation, and PLAN-IQ), driving ~IDR 150M+ in revenue growth with 90%+ client satisfaction.</li>
+            </ul>
+          </article>
+          <article style="padding:0 0 22px; margin:0 0 22px;">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">UI/UX Designer</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">Apr 2018 – Dec 2019</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">Payfazz (now Fazz)<span style="color:var(--muted);"> · Fintech, Digital Payments, Agent Banking · Jakarta, Indonesia</span></p>
+            <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.92rem; line-height:1.6; display:flex; flex-direction:column; gap:6px; max-width:66ch;">
+              <li>Designed solutions from low-fidelity iterations to high-fidelity prototypes, applying design sprints, rapid prototyping, and usability testing.</li>
+              <li>Worked with designers, developers, and PMs while conducting user research to map workflows, define product scope, and guide execution.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-h" data-row="" data-sec="" style="display:grid; grid-template-columns:150px minmax(0,1fr); gap:24px; scroll-margin-top:30px;">
+        <h2 id="projects-h" data-sec-h="" style="font-variant-numeric:tabular-nums; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); font-weight:500; margin:2px 0 0;">Side projects</h2>
+        <div style="min-width:0;">
+          <article style="padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line2);">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Potensiku</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">~15k active users</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">Personality, interest &amp; talent assessment<span style="color:var(--muted);"></span></p>
+            <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.92rem; line-height:1.6; display:flex; flex-direction:column; gap:6px; max-width:66ch;">
+              <li>Co-initiated and led end-to-end design of an assessment app for Indonesian students and professionals.</li>
+              <li>Grew to 500k+ downloads with a 4.8 rating, helping users navigate education and career choices through MBTI, RIASEC, and multiple-intelligence frameworks.</li>
+            </ul>
+          </article>
+          <article style="padding:0 0 22px; margin:0 0 22px;">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">POST</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">~20k active users</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">Cashier (POS) app<span style="color:var(--muted);"></span></p>
+            <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.92rem; line-height:1.6; display:flex; flex-direction:column; gap:6px; max-width:66ch;">
+              <li>Owned end-to-end design for key features of a POS app serving SMEs to large outlet networks.</li>
+              <li>Contributed to a product now used by 2,000+ brands across 8,000+ outlets, with 500k+ downloads and a 4.7 rating.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="education" aria-labelledby="education-h" data-row="" data-sec="" style="display:grid; grid-template-columns:150px minmax(0,1fr); gap:24px; scroll-margin-top:30px;">
+        <h2 id="education-h" data-sec-h="" style="font-variant-numeric:tabular-nums; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); font-weight:500; margin:2px 0 0;">Education</h2>
+        <div style="min-width:0;">
+          <article style="padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line2);">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Bachelor of Design</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">2018 – 2022</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">Widyatama University<span style="color:var(--muted);"></span></p>
+            <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.92rem; line-height:1.6; display:flex; flex-direction:column; gap:6px; max-width:66ch;">
+              <li>GPA 3.80. Focus: branding, digital media, arts &amp; graphic design.</li>
+            </ul>
+          </article>
+          <article style="padding:0 0 22px; margin:0 0 22px;">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Vocational High School, Software Engineering</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">2014 – 2017</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">SMKN 4 Bandung<span style="color:var(--muted);"></span></p>
+            <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:0.92rem; line-height:1.6; display:flex; flex-direction:column; gap:6px; max-width:66ch;">
+              <li>Focus: programming, databases, web &amp; mobile development, software lifecycle.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="certifications" aria-labelledby="certifications-h" data-row="" data-sec="" style="display:grid; grid-template-columns:150px minmax(0,1fr); gap:24px; scroll-margin-top:30px;">
+        <h2 id="certifications-h" data-sec-h="" style="font-variant-numeric:tabular-nums; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); font-weight:500; margin:2px 0 0;">Certifications</h2>
+        <div style="min-width:0;">
+          <article style="padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line2);">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Google UX Design Professional Certificate</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">Sep 2025</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">Google<span style="color:var(--muted);"></span></p>
+          </article>
+          <article style="padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line2);">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Mobile User Experience (UX) Design</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">Mar 2021</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">Interaction Design Foundation<span style="color:var(--muted);"></span></p>
+          </article>
+          <article style="padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line2);">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Accessibility: How to Design for All</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">Mar 2021</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">Interaction Design Foundation<span style="color:var(--muted);"></span></p>
+          </article>
+          <article style="padding:0 0 22px; margin:0 0 22px;">
+            <div data-itemhead="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;">
+              <h3 style="font-size:1rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Designing Products with Data Powered Design</h3>
+              <span style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); white-space:nowrap;">Apr 2020</span>
+            </div>
+            <p style="font-size:0.92rem; margin:4px 0 0; color:var(--text);">Skill Academy by Ruangguru<span style="color:var(--muted);"></span></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-h" data-row="" data-sec="" style="display:grid; grid-template-columns:150px minmax(0,1fr); gap:24px; scroll-margin-top:30px;">
+        <h2 id="skills-h" data-sec-h="" style="font-variant-numeric:tabular-nums; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); font-weight:500; margin:2px 0 0;">Skills</h2>
+        <div style="min-width:0;">
+          <div data-skills="" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px;">
+          <div style="min-width:0;">
+            <h3 style="font-size:0.92rem; font-weight:600; margin:0 0 10px;">Design</h3>
+            <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; font-size:0.92rem; color:var(--muted);">
+              <li>UI/UX design</li>
+              <li>Wireframing &amp; prototyping</li>
+              <li>Design systems</li>
+              <li>Research collaboration</li>
+              <li>Accessibility</li>
+              <li>End-to-end product design</li>
+            </ul>
+          </div>
+          <div style="min-width:0;">
+            <h3 style="font-size:0.92rem; font-weight:600; margin:0 0 10px;">Tools</h3>
+            <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; font-size:0.92rem; color:var(--muted);">
+              <li>Figma, FigJam</li>
+              <li>Sketch, Adobe XD</li>
+              <li>Miro</li>
+              <li>Zeplin, InVision</li>
+              <li>Illustrator, Photoshop, After Effects</li>
+              <li>Claude, Gemini, ChatGPT</li>
+            </ul>
+          </div>
+          <div style="min-width:0;">
+            <h3 style="font-size:0.92rem; font-weight:600; margin:0 0 10px;">Languages</h3>
+            <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; font-size:0.92rem; color:var(--muted);">
+              <li>English (professional)</li>
+              <li>Bahasa Indonesia (native)</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+
+    </main>
+  </div>
+
+  <!-- Spacer: lets the page scroll past its content so the fixed footer underneath is revealed -->
+  <div data-foot-spacer="" aria-hidden="true"></div>
+
+  <!-- REVEAL FOOTER: fixed on the bottom layer; the page lifts off it at the end of the scroll -->
+  <footer id="contact" data-reveal-foot="">
+    <div class="foot-inner">
+      <div class="foot-left">
+        <div class="foot-canvas" aria-hidden="true"></div>
+        <p class="foot-lead">Have a project in mind? Let's talk.</p>
+          <a class="foot-row" href="mailto:maarief.syamsul12@gmail.com">
+            <span class="foot-k">Email</span>
+            <span class="foot-v">maarief.syamsul12@gmail.com</span>
+          </a>
+          <a class="foot-row" href="https://wa.me/6282120132205" target="_blank" rel="noopener">
+            <span class="foot-k">WhatsApp</span>
+            <span class="foot-v">+62 821 2013 2205</span>
+          </a>
+          <a class="foot-row" href="https://linkedin.com/in/syamsularyy/" target="_blank" rel="noopener">
+            <span class="foot-k">LinkedIn</span>
+            <span class="foot-v">linkedin.com/in/syamsularyy</span>
+          </a>
+          <a class="foot-row" href="https://drive.google.com/file/d/1LZfHpbmhwr5f6K6LpSFYZjnFZ4JXe0Xz/view" target="_blank" rel="noopener">
+            <span class="foot-k">Resume</span>
+            <span class="foot-v">View resume<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span>
+          </a>
+      </div>
+      <div class="foot-right">
+        <div class="foot-name">
+          <p class="foot-title">Syamsul Ma'arief</p>
+          <p class="foot-sub">Product Designer · Jakarta, Indonesia</p>
+        </div>
+        <div class="foot-cols">
+          <nav aria-label="Footer" class="foot-col">
+            <a href="index.html#work">Work</a>
+            <a href="about.html">About</a>
+          </nav>
+          <div class="foot-col foot-col-end">
+            <button type="button" class="foot-theme" data-theme-toggle="" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}">
+              <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path></svg></sc-if>
+              <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"></path></svg></sc-if>
+            </button>
+            <button type="button" class="foot-top" onClick="{{ backToTop }}">Back to top <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5l0 14"></path><path d="M18 11l-6 -6"></path><path d="M6 11l6 -6"></path></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>Last update: <time datetime="2026-12-01">01/12/2026</time></span>
+        <span>© 2026 · <abbr title="Syamsul Ma'arief" style="text-decoration:none;">SM</abbr></span>
+      </div>
+    </div>
+  </footer>
+
+  <span id="top" style="position:absolute; top:0;"></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1220,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: 'light' };
+
+  THEMES = {
+    dark: {
+      '--bg': '#09090A', '--line': 'rgba(255,255,255,0.09)', '--line2': 'rgba(255,255,255,0.06)',
+      '--text': '#EAEAEA', '--muted': '#A1A1A7', '--faint': '#82828A', '--green': '#10B981',
+      '--chip': 'rgba(255,255,255,0.045)', '--panel': '#15151A', '--inv-bg': '#F4F4F2', '--inv-text': '#0c0c0d',
+      '--dock-bg': 'rgba(18,18,20,0.82)', '--grid-line': 'rgba(255,255,255,0.05)',
+      '--c-efishery': '#10B981', '--c-potensiku': '#FFA302', '--c-alem': '#15A9E1', '--on-accent': '#09090A',
+      '--foot-bg': '#F4F4F5', '--foot-text': '#18181B', '--foot-muted': '#52525B', '--foot-line': 'rgba(24,24,27,0.12)', '--foot-dot': 'rgba(24,24,27,0.16)', '--foot-hover': 'rgba(24,24,27,0.04)',
+    },
+    light: {
+      '--bg': '#FFFFFF', '--line': 'rgba(24,24,27,0.12)', '--line2': 'rgba(24,24,27,0.08)',
+      '--text': '#18181B', '--muted': '#4B4B53', '--faint': '#6B6B74', '--green': '#0B7E58',
+      '--chip': 'rgba(24,24,27,0.035)', '--panel': '#F4F4F5', '--inv-bg': '#18181B', '--inv-text': '#FFFFFF',
+      '--dock-bg': 'rgba(255,255,255,0.86)', '--grid-line': 'rgba(24,24,27,0.06)',
+      '--c-efishery': '#0B7E58', '--c-potensiku': '#9A6200', '--c-alem': '#0F779E', '--on-accent': '#FFFFFF',
+      '--foot-bg': '#111113', '--foot-text': '#FAFAFA', '--foot-muted': '#A1A1AA', '--foot-line': 'rgba(255,255,255,0.12)', '--foot-dot': 'rgba(255,255,255,0.14)', '--foot-hover': 'rgba(255,255,255,0.05)',
+    },
+  };
+
+  applyTheme(name) {
+    const root = document.getElementById('root');
+    if (!root) return;
+    const vars = this.THEMES[name] || this.THEMES.light;
+    for (const k in vars) root.style.setProperty(k, vars[k]);
+    root.setAttribute('data-theme', name);
+    document.body.style.background = vars['--bg'];
+    try { localStorage.setItem('pf-theme', name); } catch (e) {}
+  }
+
+  componentDidMount() {
+    // Footer sits under the page: when keyboard focus enters it, scroll to the end so it is visible.
+    this._footFocus = () => {
+      const foot = document.querySelector('[data-reveal-foot]');
+      if (foot && getComputedStyle(foot).position === 'fixed') window.scrollTo(0, document.documentElement.scrollHeight);
+    };
+    const footEl = document.querySelector('[data-reveal-foot]');
+    if (footEl) footEl.addEventListener('focusin', this._footFocus);
+    let saved = 'light';
+    try { saved = localStorage.getItem('pf-theme') || 'light'; } catch (e) {}
+    this.applyTheme(saved);
+    if (saved !== this.state.theme) this.setState({ theme: saved });
+
+    const order = ['#bio', '#experience', '#projects', '#education', '#certifications', '#skills'];
+    let active = null;
+    const highlight = (key) => {
+      document.querySelectorAll('#toc [data-toc]').forEach((a) => {
+        const on = a.getAttribute('data-toc') === key;
+        a.style.color = on ? 'var(--text)' : 'var(--faint)';
+        a.style.fontWeight = on ? '600' : '400';
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
+    const scrollTop = () => window.scrollY || document.documentElement.scrollTop || 0;
+    const compute = () => {
+      const line = (window.innerHeight || 800) * 0.34;
+      let key = order[0];
+      for (const sel of order) {
+        const el = document.querySelector(sel);
+        if (el && el.getBoundingClientRect().top <= line) key = sel;
+      }
+      const doc = document.documentElement;
+      if ((window.innerHeight + scrollTop()) >= (doc.scrollHeight - 4)) key = order[order.length - 1];
+      if (key !== active) { active = key; highlight(key); }
+    };
+    this._scroll = () => {
+      if (this._tick) return;
+      this._tick = requestAnimationFrame(() => { this._tick = 0; compute(); });
+    };
+    window.addEventListener('scroll', this._scroll, { passive: true, capture: true });
+    document.addEventListener('scroll', this._scroll, { passive: true, capture: true });
+    requestAnimationFrame(compute);
+    this._init = setTimeout(compute, 300);
+  }
+
+  componentWillUnmount() {
+    if (this._init) clearTimeout(this._init);
+    window.removeEventListener('scroll', this._scroll, { capture: true });
+    document.removeEventListener('scroll', this._scroll, { capture: true });
+  }
+
+  renderVals() {
+    return {
+      isDark: this.state.theme === 'dark',
+      isLight: this.state.theme === 'light',
+      themeLabel: this.state.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      backToTop: () => {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        const first = document.querySelector('[data-side] a, [data-side] button');
+        if (first) setTimeout(() => first.focus({ preventScroll: true }), reduce ? 0 : 600);
+      },
+      toggleTheme: () => {
+        const next = this.state.theme === 'dark' ? 'light' : 'dark';
+        this.applyTheme(next);
+        this.setState({ theme: next });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
